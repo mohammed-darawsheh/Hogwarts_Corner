@@ -1,0 +1,32 @@
+.payment-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: transparent;
+
+    -fx-text-fill: #EEDC82;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 17px;
+    -fx-font-weight: normal;
+
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.payment-toggle .payment-icon {
+    -fx-fill: #EEDC82;
+}
+
+.payment-toggle:hover {
+    -fx-background-color: #593520;
+}
+
+.payment-toggle:selected {
+    -fx-background-color: #E8C66F;
+    -fx-text-fill: #24140C;
+    -fx-font-weight: bold;
+}
+
+.payment-toggle:selected .payment-icon {
+    -fx-fill: #24140C;
+}

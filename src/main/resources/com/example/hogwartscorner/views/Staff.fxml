@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1000.0" style="-fx-background-color: F7EFE0;" stylesheets="@../css/TablePage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.StaffController">
+   <top>
+      <VBox prefHeight="170.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="72.0" prefWidth="979.0">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label prefHeight="135.0" prefWidth="396.0" text="Staff members" textFill="#422717">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="dateLabel" alignment="CENTER_RIGHT" prefHeight="114.0" prefWidth="642.0" text="Date" textAlignment="RIGHT" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane hgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label prefHeight="117.0" prefWidth="225.0" text="Search" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <Label prefHeight="223.0" prefWidth="368.0" text="Filter" textFill="#422717" GridPane.columnIndex="1">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="searchBar" GridPane.rowIndex="1" />
+                  <ChoiceBox fx:id="filterByRole" prefHeight="26.0" prefWidth="257.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <ChoiceBox fx:id="filterByState" prefHeight="26.0" prefWidth="368.0" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                  <Button fx:id="newStaffBtn" minHeight="-Infinity" mnemonicParsing="false" onAction="#openNewStaffForm" prefHeight="30.4" prefWidth="188.0" text="New Staff member" GridPane.columnIndex="4" GridPane.rowIndex="1">
+                     <graphic>
+                        <SVGPath content="M 13.71429,1.714286 C 13.71429,0.766071 12.94821,0 12,0 11.05179,0 10.28571,0.766071 10.28571,1.714286 V 10.28571 H 1.714286 C 0.766071,10.28571 0,11.05179 0,12 c 0,0.94821 0.766071,1.71429 1.714286,1.71429 h 8.571424 v 8.57142 C 10.28571,23.23393 11.05179,24 12,24 c 0.94821,0 1.71429,-0.76607 1.71429,-1.71429 v -8.57142 h 8.57142 C 23.23393,13.71429 24,12.94821 24,12 24,11.05179 23.23393,10.28571 22.28571,10.28571 h -8.57142 z" scaleX="0.5" scaleY="0.5" />
+                     </graphic>
+                  </Button>
+                  <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clearFilters" prefHeight="39.0" prefWidth="150.0" text="Clear Filters" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </GridPane>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TableView fx:id="StaffTable" prefHeight="644.0" prefWidth="979.0" BorderPane.alignment="CENTER">
+         <columns>
+            <TableColumn fx:id="UsernameCol" prefWidth="79.99999749660492" text="Username" />
+            <TableColumn fx:id="NameCol" prefWidth="81.86674499511719" text="name" />
+            <TableColumn fx:id="EmailCol" prefWidth="116.79994201660156" text="Email address" />
+            <TableColumn fx:id="PhoneCol" prefWidth="119.199951171875" text="Phone  number" />
+            <TableColumn fx:id="RoleCol" prefWidth="105.86663818359375" text="Role" />
+            <TableColumn fx:id="SalaryCol" prefWidth="107.99996948242188" text="Salary" />
+            <TableColumn fx:id="DetailsCol" prefWidth="147.73333740234375" text="Details" />
+            <TableColumn fx:id="HireDateCol" prefWidth="118.66656494140625" text="Hire Date" />
+            <TableColumn fx:id="StateCol" prefWidth="40.26678466796875" text="State" />
+            <TableColumn fx:id="ActionCol" prefWidth="56.800097656250045" />
+         </columns>
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" />
+         </BorderPane.margin>
+      </TableView>
+   </center>
+</BorderPane>

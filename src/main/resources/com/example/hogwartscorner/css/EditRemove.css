@@ -1,0 +1,37 @@
+.button {
+    -fx-background-color: #422717;
+    -fx-text-fill: #EEDC82;
+
+
+    -fx-font-weight: bold;
+    -fx-font-family: "Century Gothic";
+    -fx-cursor: hand;
+}
+
+
+.button SVGPath,
+.button .svg-path {
+    -fx-fill: #EEDC82;
+    -fx-stroke: transparent;
+}
+
+.button:hover {
+    -fx-background-color: #593520;
+    -fx-text-fill: #FFF4BD;
+}
+
+.button:hover SVGPath,
+.button:hover .svg-path {
+    -fx-fill: #FFF4BD;
+    -fx-stroke: transparent;
+}
+
+.button:armed {
+    -fx-background-color: #2D1A10;
+}
+
+.button:armed SVGPath,
+.button:armed .svg-path {
+    -fx-fill: #EEDC82;
+    -fx-stroke: transparent;
+}

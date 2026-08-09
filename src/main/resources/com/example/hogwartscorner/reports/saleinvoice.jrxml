@@ -1,0 +1,240 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="saleinvoice" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="8cf8a579-569f-4a51-b650-f7fe4b20759f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="InvoiceDetails.jrdax"/>
+	<parameter name="sale_id" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[
+SELECT
+    s.sale_id,
+    s.sale_date,
+    s.sale_time,
+    s.payment_method,
+    COALESCE(s.redeemed_points, 0) AS redeemed_points,
+
+    COALESCE(
+        c.first_name || ' ' || c.last_name,
+        'Guest'
+    ) AS customer_name,
+
+    COALESCE(
+        c.phone_number,
+        'N/A'
+    ) AS customer_phone,
+
+    st.first_name || ' ' || st.last_name AS cashier_name,
+    si.line_number,
+    si.item_name,
+    si.quantity,
+    si.unit_price,
+    (si.quantity * si.unit_price) AS line_total
+
+FROM sale s
+
+LEFT JOIN "customer-sale" cs
+    ON cs.sale_id = s.sale_id
+
+LEFT JOIN customer c
+    ON c.customer_id = cs.customer_id
+
+JOIN cashier ca
+    ON ca.cashier_id = s.cashier_id
+
+JOIN staff_member st
+    ON st.staff_id = ca.staff_id
+
+JOIN sale_item si
+    ON si.sale_id = s.sale_id
+
+WHERE s.sale_id = $P{sale_id}
+
+ORDER BY si.line_number;
+]]></query>
+	<field name="sale_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="sale_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="sale_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale"/>
+	</field>
+	<field name="sale_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="sale_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="sale_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale"/>
+	</field>
+	<field name="sale_time" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="sale_time"/>
+		<property name="com.jaspersoft.studio.field.label" value="sale_time"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale"/>
+	</field>
+	<field name="payment_method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.label" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale"/>
+	</field>
+	<field name="redeemed_points" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="redeemed_points"/>
+		<property name="com.jaspersoft.studio.field.label" value="redeemed_points"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale"/>
+	</field>
+	<field name="customer_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="customer_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_name"/>
+	</field>
+	<field name="customer_phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="customer_phone"/>
+		<property name="com.jaspersoft.studio.field.label" value="customer_phone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="customer"/>
+	</field>
+	<field name="cashier_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cashier_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="cashier_name"/>
+	</field>
+	<field name="line_number" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="line_number"/>
+		<property name="com.jaspersoft.studio.field.label" value="line_number"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_item"/>
+	</field>
+	<field name="item_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_item"/>
+	</field>
+	<field name="quantity" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_item"/>
+	</field>
+	<field name="unit_price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.label" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_item"/>
+	</field>
+	<field name="line_total" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="line_total"/>
+		<property name="com.jaspersoft.studio.field.label" value="line_total"/>
+	</field>
+	<variable name="subtotal" calculation="Sum" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{line_total}]]></expression>
+	</variable>
+	<variable name="discount_total" class="java.math.BigDecimal">
+		<expression><![CDATA[new java.math.BigDecimal($F{redeemed_points}).multiply(new java.math.BigDecimal("5")).divide(new java.math.BigDecimal("100"))]]></expression>
+	</variable>
+	<variable name="total_amount" class="java.math.BigDecimal">
+		<expression><![CDATA[$V{subtotal}.subtract($V{discount_total})]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="94" splitType="Stretch">
+		<element kind="staticText" uuid="387203a1-1fe6-4263-9e80-2bfa2d541c07" x="192" y="0" width="170" height="50" forecolor="#422717" fontName="Century Gothic" fontSize="15.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[HOGWARTS CORNER                    Sales Invoice]]></text>
+		</element>
+		<element kind="image" uuid="6edc826b-50f6-49d1-aa32-68b4eba69762" x="0" y="0" width="72" height="72">
+			<expression><![CDATA[getClass().getResourceAsStream("/com/example/hogwartscorner/images/logo.png")]]></expression>
+		</element>
+	</title>
+	<pageHeader height="143" splitType="Stretch">
+		<element kind="staticText" uuid="12a82dc7-1d45-496f-a894-f7bc3eee1405" x="0" y="13" width="50" height="16">
+			<text><![CDATA[Invoice ID:]]></text>
+		</element>
+		<element kind="textField" uuid="5c77f798-1552-4612-9257-124f1de8d806" x="50" y="13" width="60" height="15">
+			<expression><![CDATA[$F{sale_id}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ac69a849-0365-42b0-ab5e-0e96fffd3478" x="0" y="30" width="50" height="19">
+			<text><![CDATA[Cashier: ]]></text>
+		</element>
+		<element kind="textField" uuid="1dc27b13-1094-4f78-8880-c095953089c3" x="50" y="30" width="178" height="18">
+			<expression><![CDATA[$F{cashier_name}]]></expression>
+		</element>
+		<element kind="staticText" uuid="10e20498-af35-4a29-bcc5-e8ceb887a3e0" x="0" y="49" width="50" height="20">
+			<text><![CDATA[Customer:]]></text>
+		</element>
+		<element kind="textField" uuid="200d4167-c5b8-41f8-a8fb-70f8c7011c86" x="50" y="48" width="179" height="20">
+			<expression><![CDATA[$F{customer_name}]]></expression>
+		</element>
+		<element kind="staticText" uuid="8353b454-1657-4ecd-a5e8-730bddf07e46" x="370" y="10" width="30" height="16">
+			<text><![CDATA[Date:]]></text>
+		</element>
+		<element kind="textField" uuid="ff58cfef-837e-4b91-bbd3-260306a00eb7" x="400" y="10" width="70" height="16" pattern="MM/dd/yyyy">
+			<expression><![CDATA[$F{sale_date}]]></expression>
+		</element>
+		<element kind="staticText" uuid="18010a44-0455-4d2b-b0dd-f61fc022ce51" x="370" y="27" width="50" height="20">
+			<text><![CDATA[Payment:]]></text>
+		</element>
+		<element kind="textField" uuid="9589e916-89f0-44e3-86fc-6948c2cb2375" x="420" y="27" width="123" height="20">
+			<expression><![CDATA[$F{payment_method}]]></expression>
+		</element>
+		<element kind="staticText" uuid="fb823877-b289-4715-b847-9983f9b833ed" x="370" y="48" width="39" height="20">
+			<text><![CDATA[Phone:]]></text>
+		</element>
+		<element kind="textField" uuid="22d0692a-3721-4cf5-8e8c-9337d8b498b3" x="410" y="49" width="112" height="20">
+			<expression><![CDATA[$F{customer_phone}]]></expression>
+		</element>
+		<element kind="textField" uuid="2099e48e-91d6-43f2-b82a-8354194ed5c1" x="470" y="10" width="89" height="16" pattern="hh:mm a">
+			<expression><![CDATA[$F{sale_time}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4816b677-4e16-4316-93c9-aa3b62ffd70a" x="0" y="83" width="550" height="59" fontName="Century Gothic">
+			<text><![CDATA[  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  #                     Item Name                         Unit Price                         Qty                         Total     
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="18" splitType="Stretch"/>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="textField" uuid="9c9ebdf1-e8ab-4508-aa52-a1c2e149e539" x="0" y="0" width="39" height="19">
+				<expression><![CDATA[$F{line_number}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ff7d1d7b-2604-4f32-ad6c-66aec504d87a"/>
+			</element>
+			<element kind="textField" uuid="d13e8cb2-c7e2-4670-bbb1-5a819ec61799" x="70" y="0" width="100" height="19">
+				<expression><![CDATA[$F{item_name}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="66ff78a2-5720-4c76-883e-13d398f2d64f"/>
+			</element>
+			<element kind="textField" uuid="6a346f2d-c449-49bc-89df-c1de38b70c08" x="200" y="1" width="89" height="17">
+				<expression><![CDATA[$F{unit_price}]]></expression>
+			</element>
+			<element kind="textField" uuid="91b2f2aa-920d-4b19-874d-5066254769f6" x="310" y="1" width="79" height="17" pattern="#,##0.00">
+				<expression><![CDATA[$F{quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="bd47f09f-5891-436c-90f0-9ec1c683328b" x="400" y="1" width="100" height="17" pattern="#,##0.00">
+				<expression><![CDATA[$F{line_total}]]></expression>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter height="20" splitType="Stretch"/>
+	<pageFooter height="19" splitType="Stretch"/>
+	<summary height="240" splitType="Stretch">
+		<element kind="staticText" uuid="57c3704d-448a-42d2-98c6-d1ff950f4bcf" x="0" y="100" width="89" height="19" fontName="Century Gothic" fontSize="10.0">
+			<text><![CDATA[TOTAL AMOUNT:]]></text>
+		</element>
+		<element kind="staticText" uuid="29ba925e-8525-447e-8b43-678ce91c0109" x="1" y="22" width="60" height="19" fontName="Century Gothic">
+			<text><![CDATA[Subtotal:]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="6baf7add-9a6a-476a-86b7-70bf84b54f9a" x="100" y="22" width="79" height="19">
+			<expression><![CDATA[$V{subtotal}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3d62fae2-4894-4691-9b31-3997fe226c0f" x="1" y="70" width="60" height="19" fontName="Century Gothic">
+			<text><![CDATA[Discount:]]></text>
+		</element>
+		<element kind="textField" uuid="64d1deca-a2b3-438d-a9f1-699eeae6ada9" x="100" y="70" width="89" height="19">
+			<expression><![CDATA[$V{discount_total}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ec4c538e-d51a-4e4e-8cb0-2ec57447dc85" x="0" y="45" width="89" height="19" fontName="Century Gothic">
+			<text><![CDATA[Redeemed Points:]]></text>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="textField" uuid="067a5869-ea92-43bd-9bf3-bb84abb89301" x="100" y="46" width="100" height="17">
+			<expression><![CDATA[$F{redeemed_points}]]></expression>
+		</element>
+		<element kind="textField" uuid="25d4580a-aab6-4dd2-b964-ed97191572c5" x="100" y="100" width="100" height="18">
+			<expression><![CDATA[$V{total_amount}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4cd97a6e-3ed7-4eaf-a5f9-95bbd3f9464c" x="1" y="3" width="558" height="18">
+			<text><![CDATA[=============================================================================================]]></text>
+		</element>
+		<element kind="staticText" uuid="22737204-9fc4-47cb-a361-025ac0265a9f" x="160" y="140" width="190" height="30" fontName="Century Gothic" fontSize="14.0">
+			<text><![CDATA[Thank you for shopping! :)]]></text>
+		</element>
+		<element kind="image" uuid="b3c8838a-86c5-4860-b439-e17f3c5d13ee" x="507" y="135" width="43" height="35">
+			<expression><![CDATA[getClass().getResourceAsStream("/com/example/hogwartscorner/images/icon1.png")]]></expression>
+		</element>
+	</summary>
+</jasperReport>

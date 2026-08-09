@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="68.0" prefWidth="434.0" style="-fx-background-color: F7EFE0; -fx-background-radius: 20;" stylesheets="@../css/TablePage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.SaleItemController">
+   <children>
+      <VBox prefHeight="68.0" prefWidth="308.0">
+         <children>
+            <Label fx:id="itemName" prefHeight="15.0" prefWidth="451.0" style="-fx-font-weight: bold; -fx-font-size: 15;" text="Item name" textFill="#422717" />
+            <Label fx:id="itemPrice" layoutX="20.0" layoutY="20.0" prefHeight="15.0" prefWidth="451.0" style="-fx-font-size: 12;" text="₪ 90.00 each" textFill="#422717" />
+         </children>
+         <padding>
+            <Insets left="10.0" top="10.0" />
+         </padding>
+      </VBox>
+      <VBox prefHeight="68.0" prefWidth="71.0" spacing="2.0">
+         <children>
+            <Label fx:id="quantity" alignment="CENTER" prefHeight="0.0" prefWidth="91.0" style="-fx-font-weight: bold; -fx-font-size: 15;" text="9999999" textFill="#422717">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            <GridPane hgap="5.0" prefHeight="30.0" prefWidth="91.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Button fx:id="increment" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#incrementQuantity" prefHeight="24.0" prefWidth="32.0" style="-fx-font-size: 13;" text="+" />
+                  <Button fx:id="decrement" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#decrementQuantity" prefHeight="24.0" prefWidth="32.0" text="-" GridPane.columnIndex="1" />
+               </children>
+            </GridPane>
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" prefHeight="68.0" prefWidth="65.0">
+         <children>
+            <Button fx:id="remove" contentDisplay="GRAPHIC_ONLY" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#removeItem" prefHeight="24.0" prefWidth="34.0" stylesheets="@../css/EditRemove.css" text="Button">
+               <graphic>
+                  <SVGPath content="M 4.5770062,0.73325875 C 4.7243313,0.29464312 5.1328125,0 5.5948688,0 h 3.8136125 c 0.4620562,0 0.8705377,0.29464312 1.0178567,0.73325875 l 0.287949,0.87388435 h 3.214282 C 14.521206,1.6071431 15,2.0859375 15,2.6785712 15,3.2712056 14.521206,3.75 13.928569,3.75 H 1.0714287 C 0.47879437,3.75 0,3.2712056 0,2.6785712 0,2.0859375 0.47879437,1.6071431 1.0714287,1.6071431 H 4.2857125 Z M 1.0714287,5.3571431 H 13.928569 V 15.535714 c 0,1.18192 -0.960938,2.142857 -2.142856,2.142857 H 3.2142875 c -1.1819212,0 -2.1428588,-0.960937 -2.1428588,-2.142857 z M 4.0178562,7.5 C 3.5725437,7.5 3.2142875,7.8582587 3.2142875,8.3035712 v 6.4285718 c 0,0.445313 0.3582563,0.803571 0.8035687,0.803571 0.4453126,0 0.803575,-0.358258 0.803575,-0.803571 V 8.3035712 C 4.8214312,7.8582587 4.4631688,7.5 4.0178562,7.5 Z M 7.5,7.5 C 7.0546875,7.5 6.6964312,7.8582587 6.6964312,8.3035712 v 6.4285718 c 0,0.445313 0.3582563,0.803571 0.8035688,0.803571 0.4453125,0 0.8035688,-0.358258 0.8035688,-0.803571 V 8.3035712 C 8.3035688,7.8582587 7.9453125,7.5 7.5,7.5 Z m 3.482144,0 c -0.445313,0 -0.803575,0.3582587 -0.803575,0.8035712 v 6.4285718 c 0,0.445313 0.358262,0.803571 0.803575,0.803571 0.445312,0 0.803569,-0.358258 0.803569,-0.803571 V 8.3035712 C 11.785713,7.8582587 11.427456,7.5 10.982144,7.5 Z" />
+               </graphic>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</HBox>

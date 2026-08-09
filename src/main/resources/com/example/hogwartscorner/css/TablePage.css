@@ -1,0 +1,299 @@
+.button {
+    -fx-background-color: #422717;
+    -fx-text-fill: #EEDC82;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-font-weight: bold;
+    -fx-font-family: "Century Gothic";
+    -fx-cursor: hand;
+}
+
+.button SVGPath,
+.button .svg-path {
+    -fx-fill: #EEDC82;
+    -fx-stroke: transparent;
+}
+
+.button:hover {
+    -fx-background-color: #593520;
+    -fx-text-fill: #FFF4BD;
+}
+
+.button:hover SVGPath,
+.button:hover .svg-path {
+    -fx-fill: #FFF4BD;
+    -fx-stroke: transparent;
+}
+
+.button:armed {
+    -fx-background-color: #2D1A10;
+}
+
+.button:armed SVGPath,
+.button:armed .svg-path {
+    -fx-fill: #EEDC82;
+    -fx-stroke: transparent;
+}
+.root {
+    -fx-font-family: "Century Gothic";
+}
+
+.label {
+    -fx-font-family: "Century Gothic";
+}
+
+.text {
+    -fx-font-family: "Century Gothic";
+}
+.text-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+    -fx-font-family: "Century Gothic";
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-field:focused {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+}
+
+.text-area {
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+    -fx-font-family: "Century Gothic";
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-area .content {
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-area:focused {
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+}
+
+.text-area:focused .content {
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.table-view {
+    -fx-font-family: "Century Gothic";
+    -fx-background-color: transparent;
+    -fx-border-color: #422717;
+    -fx-border-width: 0.5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+}
+
+.table-view .viewport {
+    -fx-background-color: transparent;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #F7EFE0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #e4dacb;
+    -fx-background-radius: 10px 10px 0 0;
+    -fx-padding: 0 0 1px 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #d1c7bd transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER;
+}
+
+.table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .virtual-flow .scroll-bar:vertical,
+.table-view .virtual-flow .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.table-view .virtual-flow .scroll-bar .thumb {
+    -fx-background-color: #d1c7bd;
+    -fx-background-radius: 4px;
+}
+
+.choice-box {
+    -fx-background-color: #EEDC82;
+    -fx-background-radius: 10px;
+    -fx-border-color: #422717;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.choice-box > .label {
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+}
+
+.choice-box > .arrow-button > .arrow {
+    -fx-background-color: #422717;
+}
+
+.choice-box .context-menu {
+    -fx-background-color: #422717;
+    -fx-background-radius: 10px;
+    -fx-border-color: #55331E;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+}
+
+.choice-box .menu-item > .label {
+    -fx-text-fill: #EEDC82;
+    -fx-font-family: "Century Gothic";
+}
+
+.choice-box .menu-item:focused,
+.choice-box .menu-item:hover {
+    -fx-background-color: #EEDC82;
+}
+
+.choice-box .menu-item:focused > .label,
+.choice-box .menu-item:hover > .label {
+    -fx-text-fill: #2D1A10;
+}
+
+
+.date-picker {
+    -fx-background-color: #F7EFE0;
+    -fx-background-radius: 10px;
+    -fx-border-color: #C9A86A;
+    -fx-border-width: 1.2px;
+    -fx-border-radius: 10px;
+    -fx-padding: 0;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 10px 0 0 10px;
+
+    -fx-border-color: transparent;
+
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+
+    -fx-padding: 7px 10px;
+}
+
+.date-picker .arrow-button {
+    -fx-background-color: #C9A86A;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 10px 10px 0;
+
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+
+    -fx-pref-width: 36px;
+}
+
+.date-picker .arrow-button:hover {
+    -fx-background-color: #B59050;
+}
+
+.date-picker .arrow-button .arrow {
+    -fx-background-color: #422717;
+
+    -fx-padding: 5px;
+}
+
+.date-picker:focused {
+    -fx-border-color: #A77D3D;
+    -fx-border-width: 1.5px;
+}
+
+.date-picker:focused .text-field {
+    -fx-background-color: #FFF9EF;
+}
+
+
+.date-picker-popup {
+    -fx-background-color: #F7EFE0;
+    -fx-border-color: #C9A86A;
+    -fx-border-width: 1px;
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-background-color: #422717;
+}
+
+.date-picker-popup > .month-year-pane .label {
+    -fx-text-fill: #E2C477;
+    -fx-font-family: "Century Gothic";
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button {
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button:hover {
+    -fx-background-color: #5A3622;
+}
+
+.date-picker-popup > .month-year-pane .spinner .button .left-arrow,
+.date-picker-popup > .month-year-pane .spinner .button .right-arrow {
+    -fx-background-color: #E2C477;
+}
+
+.date-picker-popup .calendar-grid {
+    -fx-background-color: #F7EFE0;
+}
+
+.date-picker-popup .day-name-cell {
+    -fx-text-fill: #8A673D;
+    -fx-font-family: "Century Gothic";
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+
+    -fx-border-color: transparent;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #EAD8B5;
+    -fx-background-radius: 6px;
+}
+
+.date-picker-popup .selected {
+    -fx-background-color: #C9A86A;
+    -fx-background-radius: 6px;
+
+    -fx-text-fill: #422717;
+    -fx-font-weight: bold;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: #A77D3D;
+    -fx-border-radius: 6px;
+    -fx-border-width: 1px;
+}
+
+.date-picker-popup .previous-month,
+.date-picker-popup .next-month {
+    -fx-text-fill: #A99988;
+}

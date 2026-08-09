@@ -1,0 +1,35 @@
+.button {
+
+    -fx-background-color: #422717;
+
+
+    -fx-text-fill: #EEDC82;
+
+
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+
+
+    -fx-font-size: 12px;
+
+    -fx-font-family: "Century Gothic";
+
+
+    -fx-padding: 10px 25px;
+
+
+    -fx-cursor: hand;
+}
+
+
+.button:hover {
+
+    -fx-background-color: #593520;
+
+    -fx-text-fill: #FFF4BD;
+}
+
+
+.button:armed {
+    -fx-background-color: #2D1A10;
+}

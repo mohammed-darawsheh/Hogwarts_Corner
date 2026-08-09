@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1000.0" style="-fx-background-color: F7EFE0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.SuppliersController">
+   <top>
+      <VBox prefHeight="170.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="72.0" prefWidth="979.0">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label prefHeight="135.0" prefWidth="396.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Suppliers" textFill="#422717">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="dateLabel" alignment="CENTER_RIGHT" prefHeight="114.0" prefWidth="642.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Date" textAlignment="RIGHT" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <GridPane hgap="10.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" maxWidth="396.53333282470703" minWidth="10.0" prefWidth="358.40000610351564" />
+                  <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" maxWidth="861.5999755859375" minWidth="10.0" prefWidth="610.3999938964844" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Label prefHeight="117.0" prefWidth="225.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Search" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="searchBar" prefHeight="26.0" prefWidth="278.0" stylesheets="@../css/TextField.css" GridPane.rowIndex="1" />
+                  <Button fx:id="addSupplierBtn" mnemonicParsing="false" onAction="#openAddSupplierForm" prefHeight="34.0" prefWidth="212.0" style="-fx-font-size: 15;" stylesheets="@../css/Button.css" text="Add new Supplier" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <graphic>
+                        <SVGPath content="M 13.71429,1.714286 C 13.71429,0.766071 12.94821,0 12,0 11.05179,0 10.28571,0.766071 10.28571,1.714286 V 10.28571 H 1.714286 C 0.766071,10.28571 0,11.05179 0,12 c 0,0.94821 0.766071,1.71429 1.714286,1.71429 h 8.571424 v 8.57142 C 10.28571,23.23393 11.05179,24 12,24 c 0.94821,0 1.71429,-0.76607 1.71429,-1.71429 v -8.57142 h 8.57142 C 23.23393,13.71429 24,12.94821 24,12 24,11.05179 23.23393,10.28571 22.28571,10.28571 h -8.57142 z" scaleX="0.5" scaleY="0.5" />
+                     </graphic>
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </Button>
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </GridPane>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <ScrollPane stylesheets="@../css/ScrollPane.css" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets bottom="10.0" left="10.0" right="10.0" />
+         </BorderPane.margin>
+         <content>
+            <VBox fx:id="supplierCardsBox" prefHeight="491.0" prefWidth="672.0" spacing="10.0" />
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>

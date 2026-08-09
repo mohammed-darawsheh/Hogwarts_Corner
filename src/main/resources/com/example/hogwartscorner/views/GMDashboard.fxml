@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1000.0" style="-fx-background-color: F7EFE0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.GMDashboardController">
+   <stylesheets>
+      <URL value="@../css/TablePage.css" />
+      <URL value="@../css/Dashboard.css" />
+   </stylesheets>
+   <top>
+      <VBox prefHeight="90.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="72.0" prefWidth="979.0">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label fx:id="welcomeUser" prefHeight="135.0" prefWidth="396.0" text="Welcome back , firstName" textFill="#422717">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="dateLabel" alignment="CENTER_RIGHT" prefHeight="114.0" prefWidth="642.0" text="Date" textAlignment="RIGHT" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+         <children>
+            <GridPane hgap="5.0" prefHeight="103.0" prefWidth="1000.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <padding>
+                  <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" prefHeight="75.0" prefWidth="246.0" style="-fx-background-color: #422717; -fx-background-radius: 20;">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER" contentDisplay="RIGHT" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 17; -fx-font-weight: bold;" text="Active Staff Members" textFill="#c9a86a" />
+                              <SVGPath content="m 12.00001,13.846154 c -3.825,0 -6.92308,-3.098077 -6.92308,-6.923077 C 5.07693,3.098077 8.17501,0 12.00001,0 c 3.825,0 6.92308,3.098077 6.92308,6.923077 0,3.825 -3.09808,6.923077 -6.92308,6.923077 z m -1.75962,3.230769 h 3.51924 c 0.55961,0 1.00961,0.45 1.00961,1.009615 0,0.242308 -0.0865,0.473077 -0.24231,0.657693 l -1.58077,1.846154 1.78847,6.640384 h 0.0346 l 1.99615,-7.990384 c 0.12693,-0.501923 0.64039,-0.807693 1.125,-0.623077 C 21.46154,19.978846 24,23.440385 24,27.490385 24,28.36154 23.29038,29.07115 22.41923,29.07115 l -20.83846,0.006 C 0.70962,29.07715 0,28.36754 0,27.496384 c 0,-4.05 2.53846,-7.511539 6.10962,-8.873077 0.48461,-0.184615 0.99807,0.121154 1.125,0.623077 l 1.99615,7.990384 h 0.0346 L 11.05386,20.596154 9.47309,18.75 C 9.31732,18.565385 9.23078,18.334615 9.23078,18.092308 c 0,-0.559616 0.45,-1.009616 1.00961,-1.009616 z" fill="#c9a86a" />
+                           </children>
+                           <VBox.margin>
+                              <Insets right="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label fx:id="staffNumber" alignment="CENTER" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 30;" text="99" textFill="#c9a86a" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" layoutX="20.0" layoutY="15.0" prefHeight="75.0" prefWidth="246.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="1">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER" contentDisplay="RIGHT" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 17; -fx-font-weight: bold;" text="Customers" textFill="#c9a86a" />
+                              <SVGPath content="m 16.551724,0 c 2.968966,0 5.37931,2.410345 5.37931,5.37931 0,2.968966 -2.410344,5.379311 -5.37931,5.379311 -2.968965,0 -5.37931,-2.410345 -5.37931,-5.379311 C 11.172414,2.410345 13.582759,0 16.551724,0 Z M 4.9655172,3.724138 c 2.0586207,0 3.724138,1.665517 3.724138,3.724138 0,2.058621 -1.6655173,3.724138 -3.724138,3.724138 -2.0586206,0 -3.7241379,-1.665517 -3.7241379,-3.724138 0,-2.058621 1.6655173,-3.724138 3.7241379,-3.724138 z M 0,20.68966 c 0,-3.656901 2.9637931,-6.620694 6.6206897,-6.620694 0.6620689,0 1.3034482,0.09828 1.9086206,0.27931 -1.7017241,1.903448 -2.7362069,4.417241 -2.7362069,7.168964 v 0.82759 c 0,0.58965 0.124138,1.14827 0.3465518,1.65517 H 1.6551724 C 0.73965517,24 0,23.26034 0,22.34483 Z M 26.963793,24 c 0.222414,-0.5069 0.346552,-1.06552 0.346552,-1.65517 v -0.82759 c 0,-2.751723 -1.034483,-5.265516 -2.736207,-7.168964 0.605172,-0.181035 1.246552,-0.27931 1.908621,-0.27931 3.656896,0 6.620689,2.963793 6.620689,6.620694 v 1.65517 C 33.103448,23.26034 32.363793,24 31.448276,24 Z m -2.55,-16.551724 c 0,-2.058621 1.665517,-3.724138 3.724138,-3.724138 2.058621,0 3.724138,1.665517 3.724138,3.724138 0,2.058621 -1.665517,3.724138 -3.724138,3.724138 -2.058621,0 -3.724138,-1.665517 -3.724138,-3.724138 z M 8.2758621,21.51724 c 0,-4.572412 3.7034479,-8.275861 8.2758619,-8.275861 4.572414,0 8.275862,3.703449 8.275862,8.275861 v 0.82759 C 24.827586,23.26034 24.087931,24 23.172414,24 H 9.9310345 C 9.0155172,24 8.2758621,23.26034 8.2758621,22.34483 Z" fill="#c9a86a">
+                                 <HBox.margin>
+                                    <Insets top="5.0" />
+                                 </HBox.margin>
+                              </SVGPath>
+                           </children>
+                           <VBox.margin>
+                              <Insets right="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label fx:id="customerNumber" alignment="CENTER" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 30;" text="99" textFill="#c9a86a" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" layoutX="269.0" layoutY="15.0" prefHeight="75.0" prefWidth="246.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="2">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER" contentDisplay="RIGHT" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 17; -fx-font-weight: bold;" text="This Month Revenue" textFill="#c9a86a" />
+                              <SVGPath content="M 8.571429,0 C 6.680357,0 5.142857,1.5375 5.142857,3.428571 V 15.42857 c 0,1.89107 1.5375,3.42857 3.428572,3.42857 h 18.857142 c 1.891072,0 3.428572,-1.5375 3.428572,-3.42857 V 3.428571 C 30.857143,1.5375 29.319643,0 27.428571,0 Z M 18,5.14286 c 2.367857,0 4.285714,1.91785 4.285714,4.28571 0,2.36786 -1.917857,4.28572 -4.285714,4.28572 -2.367857,0 -4.285714,-1.91786 -4.285714,-4.28572 0,-2.36786 1.917857,-4.28571 4.285714,-4.28571 z M 8.571429,6.42857 V 3.857143 C 8.571429,3.621429 8.764286,3.428571 9,3.428571 h 2.571429 c 0.235714,0 0.433928,0.192858 0.401785,0.428572 C 11.780357,5.41071 10.548214,6.6375 9,6.83036 8.764286,6.85716 8.571429,6.66429 8.571429,6.42857 Z m 0,6 c 0,-0.23571 0.192857,-0.43393 0.428571,-0.40178 1.553571,0.19285 2.780357,1.425 2.973214,2.97321 0.02679,0.23571 -0.166071,0.42857 -0.401785,0.42857 H 9 C 8.764286,15.42857 8.571429,15.23571 8.571429,15 Z M 27,6.83036 C 25.446429,6.6375 24.219643,5.40536 24.026786,3.857143 24,3.621429 24.192857,3.428571 24.428571,3.428571 H 27 c 0.235714,0 0.428571,0.192858 0.428571,0.428572 V 6.42857 c 0,0.23572 -0.192857,0.43393 -0.428571,0.40179 z m 0.428571,5.59821 V 15 c 0,0.23571 -0.192857,0.42857 -0.428571,0.42857 h -2.571429 c -0.235714,0 -0.433928,-0.19286 -0.401785,-0.42857 0.192857,-1.55357 1.425,-2.78036 2.973214,-2.97321 0.235714,-0.0268 0.428571,0.16607 0.428571,0.40178 z m -24.857142,-6 c 0,-0.7125 -0.573215,-1.28571 -1.285715,-1.28571 C 0.573214,5.14286 0,5.71607 0,6.42857 V 20.57143 C 0,22.4625 1.5375,24 3.428571,24 h 21 c 0.7125,0 1.285715,-0.57321 1.285715,-1.28571 0,-0.7125 -0.573215,-1.28572 -1.285715,-1.28572 h -21 c -0.471428,0 -0.857142,-0.38571 -0.857142,-0.85714 z" fill="#c9a86a">
+                                 <HBox.margin>
+                                    <Insets top="5.0" />
+                                 </HBox.margin>
+                              </SVGPath>
+                           </children>
+                           <VBox.margin>
+                              <Insets right="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label fx:id="revenu" alignment="CENTER" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 30;" text="999,9 ₪" textFill="#c9a86a" />
+                     </children>
+                  </VBox>
+                  <VBox alignment="TOP_CENTER" layoutX="516.0" layoutY="15.0" prefHeight="75.0" prefWidth="246.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="3">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label alignment="CENTER" contentDisplay="RIGHT" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 17; -fx-font-weight: bold;" text="This Month Sales" textFill="#c9a86a" />
+                              <SVGPath content="m 20.891815,0.401875 8.388423,8.507285 c 1.567876,1.59052 1.567876,4.13761 0,5.72813 l -8.85256,8.9601 c -0.526399,0.53206 -1.38675,0.53772 -1.918809,0.0113 -0.53206,-0.5264 -0.53772,-1.38675 -0.01132,-1.91881 l 8.85256,-8.96576 c 0.520739,-0.5264 0.520739,-1.38109 0,-1.90749 L 18.956026,2.315004 c -0.526399,-0.53206 -0.520739,-1.392411 0.01132,-1.91881 0.532059,-0.526399 1.39241,-0.520738 1.918809,0.01132 z M 0,11.1789 V 3.622531 C 0,1.624479 1.624479,0 3.622531,0 h 7.556373 c 0.962235,0 1.884848,0.379234 2.564072,1.058458 l 8.150695,8.150692 c 1.415051,1.41505 1.415051,3.70744 0,5.12249 l -7.556373,7.55637 c -1.415051,1.41505 -3.707434,1.41505 -5.122485,0 L 1.064118,13.73732 C 0.384894,13.05809 0.00566,12.13548 0.00566,11.17324 Z M 8.150694,6.33943 c 0,-1.00186 -0.809409,-1.81127 -1.811265,-1.81127 -1.001856,0 -1.811265,0.80941 -1.811265,1.81127 0,1.00186 0.809409,1.81126 1.811265,1.81126 1.001856,0 1.811265,-0.8094 1.811265,-1.81126 z" fill="#c9a86a">
+                                 <HBox.margin>
+                                    <Insets top="5.0" />
+                                 </HBox.margin>
+                              </SVGPath>
+                           </children>
+                           <VBox.margin>
+                              <Insets right="5.0" />
+                           </VBox.margin>
+                        </HBox>
+                        <Label fx:id="sales" alignment="CENTER" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 30;" text="99" textFill="#c9a86a" />
+                     </children>
+                  </VBox>
+               </children>
+            </GridPane>
+            <GridPane prefHeight="311.0" prefWidth="1000.0">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <VBox style="-fx-background-color: #422717; -fx-background-radius: 20;">
+                     <children>
+                        <HBox>
+                           <VBox.margin>
+                              <Insets left="10.0" />
+                           </VBox.margin>
+                           <children>
+                              <Label prefHeight="32.0" prefWidth="672.0" text="Sales by Sections" textFill="#c9a86a">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                              </Label>
+                              <ChoiceBox fx:id="choiceSections" prefHeight="30.0" prefWidth="542.0">
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </ChoiceBox>
+                           </children>
+                        </HBox>
+                        <Label fx:id="noSalesSections" prefHeight="32.0" prefWidth="672.0" style="-fx-font-size: 16;" text="no sales yet !" textFill="#f7efe0">
+                           <font>
+                              <Font size="25.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <PieChart fx:id="salesBySection">
+                           <VBox.margin>
+                              <Insets top="5.0" />
+                           </VBox.margin>
+                        </PieChart>
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <GridPane.margin>
+                        <Insets left="10.0" />
+                     </GridPane.margin>
+                  </VBox>
+                  <VBox spacing="5.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="1">
+                     <children>
+                        <HBox>
+                           <children>
+                              <Label fx:id="labelSales" prefHeight="32.0" prefWidth="610.0" text="Sales for the last Week" textFill="#c9a86a">
+                                 <font>
+                                    <Font size="25.0" />
+                                 </font>
+                                 <HBox.margin>
+                                    <Insets left="10.0" />
+                                 </HBox.margin>
+                              </Label>
+                              <ChoiceBox fx:id="choiceSales" prefHeight="30.0" prefWidth="441.0">
+                                 <HBox.margin>
+                                    <Insets right="10.0" />
+                                 </HBox.margin>
+                              </ChoiceBox>
+                           </children>
+                        </HBox>
+                        <Label fx:id="noSalesPeriod" prefHeight="32.0" prefWidth="672.0" style="-fx-font-size: 16;" text="no sales yet !" textFill="#f7efe0">
+                           <font>
+                              <Font size="25.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets left="10.0" />
+                           </VBox.margin>
+                        </Label>
+                        <BarChart fx:id="salesByPeriod" prefHeight="200.0" prefWidth="464.0">
+                           <xAxis>
+                              <CategoryAxis side="BOTTOM" />
+                           </xAxis>
+                           <yAxis>
+                              <NumberAxis side="LEFT" />
+                           </yAxis>
+                        </BarChart>
+                     </children>
+                     <padding>
+                        <Insets left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                     <GridPane.margin>
+                        <Insets left="5.0" right="10.0" />
+                     </GridPane.margin>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" top="20.0" />
+               </VBox.margin>
+            </GridPane>
+            <VBox prefHeight="214.0" prefWidth="979.0" style="-fx-background-color: #422717; -fx-background-radius: 20;">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" right="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label contentDisplay="RIGHT" prefHeight="43.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25; -fx-font-weight: bold;" text="This Month Best-Selling Items" textFill="#c9a86a">
+                     <VBox.margin>
+                        <Insets left="20.0" top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="SKU" textFill="#f7efe0" />
+                        <Label prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="Name" textFill="#f7efe0" GridPane.columnIndex="1" />
+                        <Label layoutX="323.0" layoutY="16.0" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="Units Sold" textFill="#f7efe0" GridPane.columnIndex="2" />
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" />
+                     </VBox.margin>
+                  </GridPane>
+                  <ScrollPane prefHeight="120.0" prefWidth="925.0" stylesheets="@../css/ScrollPane.css">
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" />
+                     </VBox.margin>
+                     <content>
+                        <VBox fx:id="bestSellingItemsBox" prefHeight="107.0" prefWidth="939.0">
+                           <children>
+                              <GridPane fx:id="topSellingItem">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                 </rowConstraints>
+                                 <children>
+                                    <Label fx:id="SKU" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15;" text="HGC-YY-XXX" textFill="#f7efe0" />
+                                    <Label fx:id="name" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15;" text="item name" textFill="#f7efe0" GridPane.columnIndex="1" />
+                                    <Label fx:id="unitsSold" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15;" text="99" textFill="#f7efe0" GridPane.columnIndex="2" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                        </VBox>
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

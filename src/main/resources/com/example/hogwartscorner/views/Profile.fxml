@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1000.0" style="-fx-background-color: F7EFE0;" stylesheets="@../css/TablePage.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.ProfileController">
+   <top>
+      <VBox prefHeight="98.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="72.0" prefWidth="979.0">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" top="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label prefHeight="135.0" prefWidth="396.0" text="My Profile" textFill="#422717">
+                     <font>
+                        <Font size="25.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="dateLabel" alignment="CENTER_RIGHT" prefHeight="114.0" prefWidth="642.0" text="Date" textAlignment="RIGHT" textFill="#422717">
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefHeight="126.0" prefWidth="979.0" style="-fx-background-color: #422717; -fx-background-radius: 25;">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+               <children>
+                  <Label fx:id="fullName" prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25; -fx-font-weight: bold;" text="Name Name" textFill="#c9a86a">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="username" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="USERNAME" textFill="#f7efe0">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="role" layoutX="30.0" layoutY="66.0" prefHeight="29.0" prefWidth="959.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="ROLE" textFill="#f7efe0">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox layoutX="20.0" layoutY="10.0" prefHeight="205.0" prefWidth="979.0" style="-fx-background-color: #422717; -fx-background-radius: 25;">
+               <children>
+                  <HBox>
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25; -fx-font-weight: bold;" text="Personal information" textFill="#c9a86a" />
+                        <Button fx:id="editInfoBtn" alignment="CENTER" contentDisplay="GRAPHIC_ONLY" mnemonicParsing="false" prefHeight="57.0" prefWidth="162.0" style="-fx-background-radius: 25;" stylesheets="@../css/EditRemove.css">
+                           <graphic>
+                              <SVGPath content="m 22.336376,0.77793675 c -1.037249,-1.037249 -2.713898,-1.037249 -3.751147,0 l -1.155657,1.15565605 4.636835,4.636835 1.155656,-1.155657 c 1.037249,-1.0372491 1.037249,-2.713898 0,-3.7511471 z M 8.165376,11.19779 c -0.288914,0.288914 -0.51152,0.644136 -0.6394,1.037249 L 6.124032,16.44087 c -0.137353,0.407322 -0.02842,0.85727 0.274705,1.165129 0.303123,0.30786 0.753071,0.412058 1.165129,0.274706 l 4.205832,-1.401944 c 0.388376,-0.12788 0.743598,-0.350486 1.037249,-0.6394 L 20.460802,8.1760318 15.823968,3.5391978 Z M 4.546845,2.7813898 C 2.036608,2.7813898 0,4.8179978 0,7.3282348 V 19.453155 C 0,21.963392 2.036608,24 4.546845,24 h 12.12492 c 2.510237,0 4.546845,-2.036608 4.546845,-4.546845 V 14.90631 c 0,-0.838324 -0.677291,-1.515615 -1.515615,-1.515615 -0.838325,0 -1.515615,0.677291 -1.515615,1.515615 v 4.546845 c 0,0.838325 -0.677291,1.515615 -1.515615,1.515615 H 4.546845 c -0.838325,0 -1.515615,-0.67729 -1.515615,-1.515615 V 7.3282348 c 0,-0.838324 0.67729,-1.515615 1.515615,-1.515615 H 9.09369 c 0.838324,0 1.515615,-0.67729 1.515615,-1.515615 0,-0.838324 -0.677291,-1.515615 -1.515615,-1.515615 z" />
+                           </graphic>
+                           <HBox.margin>
+                              <Insets right="5.0" top="5.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <GridPane>
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="First name" textFill="#c9a86a" />
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="Last name" textFill="#c9a86a" GridPane.columnIndex="1" />
+                        <Label fx:id="firstName" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="NAME" textFill="#f7efe0" GridPane.rowIndex="1" />
+                        <Label fx:id="lastName" layoutX="10.0" layoutY="46.0" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="NAME" textFill="#f7efe0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" />
+                     </VBox.margin>
+                  </GridPane>
+                  <GridPane>
+                    <columnConstraints>
+                      <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                      <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                     <children>
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="Email Address" textFill="#c9a86a" />
+                        <Label fx:id="email" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="example@gmail.com" textFill="#f7efe0" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="Phone number" textFill="#c9a86a" GridPane.columnIndex="1" />
+                        <Label fx:id="phone" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="+970 00-000-0000" textFill="#f7efe0" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.valignment="TOP" />
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" top="10.0" />
+                     </VBox.margin>
+                  </GridPane>
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </VBox>
+            <VBox layoutX="20.0" layoutY="147.0" prefHeight="137.0" prefWidth="979.0" style="-fx-background-color: #422717; -fx-background-radius: 25;">
+               <children>
+                  <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25; -fx-font-weight: bold;" text="Work information" textFill="#c9a86a">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <GridPane>
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="Salary" textFill="#c9a86a" />
+                        <Label prefHeight="56.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 20; -fx-font-weight: bold;" text="Hire date" textFill="#c9a86a" GridPane.columnIndex="1" />
+                        <Label fx:id="salary" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="₪ 8,500" textFill="#f7efe0" GridPane.rowIndex="1" />
+                        <Label fx:id="hireDate" layoutX="10.0" layoutY="46.0" prefHeight="15.0" prefWidth="1117.0" style="-fx-font-size: 15; -fx-font-weight: bold;" text="DD / MM / YYYY" textFill="#f7efe0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                     </children>
+                     <VBox.margin>
+                        <Insets left="20.0" right="20.0" />
+                     </VBox.margin>
+                  </GridPane>
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </VBox>
+            <VBox layoutX="20.0" layoutY="363.0" prefHeight="74.0" prefWidth="979.0" style="-fx-background-color: #422717; -fx-background-radius: 25;">
+               <children>
+                  <HBox>
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                     <children>
+                        <Label prefHeight="134.0" prefWidth="959.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25; -fx-font-weight: bold;" text="Security" textFill="#c9a86a" />
+                        <Button fx:id="resetPassword" mnemonicParsing="false" onAction="#resetPasswordForm" prefHeight="74.0" prefWidth="458.0" style="-fx-font-size: 17; -fx-background-radius: 20;" text="Reset Password" underline="true">
+                           <HBox.margin>
+                              <Insets bottom="10.0" right="10.0" top="10.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" />
+               </VBox.margin>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

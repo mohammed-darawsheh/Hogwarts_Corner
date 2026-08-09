@@ -1,0 +1,117 @@
+.button {
+
+    -fx-background-color: #422717;
+
+
+    -fx-text-fill: #EEDC82;
+
+
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+
+
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+
+
+    -fx-padding: 10px 25px;
+
+
+    -fx-cursor: hand;
+}
+.button .svg-path {
+    -fx-stroke: #EEDC82;
+    -fx-fill: #EEDC82;
+}
+
+
+.button:hover {
+
+    -fx-background-color: #593520;
+
+    -fx-text-fill: #FFF4BD;
+}
+.button:hover .svg-path {
+    -fx-stroke: #FFF4BD;
+    -fx-fill: #FFF4BD;
+}
+
+
+.button:armed {
+    -fx-background-color: #2D1A10;
+}
+.button:armed .svg-path {
+    -fx-stroke: #EEDC82;
+    -fx-fill: #EEDC82;
+}
+
+.root {
+    -fx-font-size: 20px;
+    -fx-font-family: "Century Gothic";
+}
+
+.label {
+    -fx-font-size: 20px;
+    -fx-font-family: "Century Gothic";
+}
+
+.text {
+    -fx-font-size: 20px;
+    -fx-font-family: "Century Gothic";
+}
+
+.text-field {
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+
+
+    -fx-font-size: 14px;
+    -fx-font-family: "Century Gothic";
+
+
+    -fx-background-color: -fx-control-inner-background;
+    -fx-padding: 12 10 12 5;
+}
+
+
+.text-field:focused {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+
+}
+
+
+.text-area {
+
+
+
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+
+    -fx-font-size: 14px;
+    -fx-font-family: "Century Gothic";
+
+    -fx-background-color: -fx-control-inner-background;
+}
+
+
+.text-area .content {
+    -fx-background-color: -fx-control-inner-background;
+
+    -fx-padding: 10;
+}
+
+
+.text-area:focused {
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+}
+
+.text-area:focused .content {
+    -fx-background-color: -fx-control-inner-background;
+}

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="rootPane" maxHeight="Infinity" maxWidth="Infinity" minHeight="650.0" minWidth="1000.0" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../css/SideBar.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.CashierMainController">
+   <left>
+      <BorderPane prefWidth="280.0" style="-fx-background-color: #422717;" stylesheets="@../css/SideBar.css" BorderPane.alignment="CENTER">
+         <top>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" BorderPane.alignment="CENTER">
+               <padding>
+                  <Insets bottom="14.0" left="12.0" right="12.0" top="16.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="56.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/icon1.png" />
+                     </image>
+                  </ImageView>
+                  <VBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label style="-fx-font-family: &quot;century gothic&quot;;" stylesheets="@../css/g.css" text="Hogwarts Corner" textFill="#eed18d" wrapText="true">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                        </Label>
+                        <Label stylesheets="@../css/g.css" text="Cashier Pane" textFill="#eed18d" wrapText="true">
+                           <font>
+                              <Font name="Century Gothic" size="14.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets top="3.0" />
+                           </VBox.margin>
+                        </Label>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </top>
+         <center>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="sidebar-scroll" BorderPane.alignment="CENTER">
+               <content>
+                  <VBox spacing="6.0">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="4.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="nav-group-label" text="Menu">
+                           <padding>
+                              <Insets bottom="4.0" left="5.0" top="6.0" />
+                           </padding>
+                        </Label>
+                        <ToggleButton fx:id="DashboardBtn" mnemonicParsing="false" onAction="#viewDashboard" prefHeight="46.0" selected="true" text="Dashboard">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="sideBarGroup" />
+                           </toggleGroup>
+                           <graphic>
+                              <SVGPath content="M2 3h9v9H2z M13 3h9v9h-9z M2 13h9v9H2z M13 13h9v9h-9z" styleClass="button-icon" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="processSaleBtn" mnemonicParsing="false" onAction="#processSale" prefHeight="46.0" text="Process sale" toggleGroup="$sideBarGroup">
+                           <graphic>
+                              <SVGPath content="M3 3H11L18 10L11 17H3Z M7 7m-1.5,0a1.5,1.5 0 1,0 3,0a1.5,1.5 0 1,0 -3,0" fillRule="EVEN_ODD" styleClass="button-icon" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="CustomersBtn" mnemonicParsing="false" onAction="#viewCustomers" prefHeight="46.0" text="Customers" toggleGroup="$sideBarGroup">
+                           <graphic>
+                              <SVGPath content="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z" styleClass="button-icon" />
+                           </graphic>
+                        </ToggleButton>
+                        <ToggleButton fx:id="AccountBtn" mnemonicParsing="false" onAction="#viewAccount" prefHeight="46.0" text="Account" toggleGroup="$sideBarGroup">
+                           <graphic>
+                              <SVGPath content="M12 7m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0 M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8z" styleClass="button-icon" />
+                           </graphic>
+                        </ToggleButton>
+                     </children>
+                  </VBox>
+               </content>
+            </ScrollPane>
+         </center>
+         <bottom>
+            <VBox BorderPane.alignment="CENTER">
+               <children>
+                  <Region prefHeight="1.0" style="-fx-background-color: rgba(232,223,210,0.15);" />
+                  <ToggleButton fx:id="logOutBtn" mnemonicParsing="false" onAction="#logoutAction" prefHeight="46.0" text="Log out">
+                     <graphic>
+                        <SVGPath content="M16 17v-3H9v-4h7V7l5 5-5 5M10 21H5c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h5v2H5v14h5v2z" styleClass="button-icon" />
+                     </graphic>
+                     <VBox.margin>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="8.0" />
+                     </VBox.margin>
+                  </ToggleButton>
+               </children>
+            </VBox>
+         </bottom>
+      </BorderPane>
+   </left>
+   <center>
+      <Pane fx:id="contentPane" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: F7EFE0;" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>

@@ -1,0 +1,170 @@
+.dashboard-choice {
+    -fx-background-color: #f7efe0;
+    -fx-background-radius: 8px;
+    -fx-border-color: #c9a86a;
+    -fx-border-radius: 8px;
+    -fx-border-width: 1px;
+    -fx-mark-color: #422717;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 12px;
+}
+
+.dashboard-choice .label {
+    -fx-text-fill: #422717;
+}
+
+
+.dashboard-choice .context-menu {
+    -fx-background-color: #422717;
+    -fx-background-radius: 10px;
+    -fx-border-color: #c9a86a;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px 0;
+}
+
+
+.dashboard-choice .menu-item {
+    -fx-background-color: #422717;
+    -fx-padding: 7px 14px;
+}
+
+
+.dashboard-choice .menu-item .label {
+    -fx-text-fill: #f7efe0;
+}
+
+
+.dashboard-choice .menu-item:focused,
+.dashboard-choice .menu-item:hover {
+    -fx-background-color: #c9a86a;
+}
+
+
+.dashboard-choice .menu-item:focused .label,
+.dashboard-choice .menu-item:hover .label {
+    -fx-text-fill: #422717;
+}
+
+
+.dashboard-pie-chart,
+.dashboard-bar-chart {
+    -fx-font-family: "Century Gothic";
+    -fx-padding: 0;
+}
+
+.dashboard-pie-chart .chart-content,
+.dashboard-bar-chart .chart-content {
+    -fx-padding: 4px;
+}
+
+
+.dashboard-pie-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-padding: 4px;
+}
+
+.dashboard-pie-chart .chart-legend-item {
+    -fx-text-fill: #f7efe0;
+    -fx-font-size: 11px;
+}
+
+.dashboard-pie-chart .chart-legend-item-symbol {
+    -fx-background-radius: 3px;
+}
+
+
+.dashboard-pie-chart .default-color0.chart-pie {
+    -fx-pie-color: #c9a86a;
+}
+
+.dashboard-pie-chart .default-color1.chart-pie {
+    -fx-pie-color: #a66f3f;
+}
+
+.dashboard-pie-chart .default-color2.chart-pie {
+    -fx-pie-color: #e0c990;
+}
+
+.dashboard-pie-chart .default-color3.chart-pie {
+    -fx-pie-color: #8b5a3c;
+}
+
+.dashboard-pie-chart .default-color4.chart-pie {
+    -fx-pie-color: #d8a85d;
+}
+
+.dashboard-pie-chart .default-color5.chart-pie {
+    -fx-pie-color: #6f4430;
+}
+
+.dashboard-pie-chart .default-color6.chart-pie {
+    -fx-pie-color: #b98c54;
+}
+
+.dashboard-pie-chart .default-color7.chart-pie {
+    -fx-pie-color: #efe0bd;
+}
+
+
+.dashboard-bar-chart .chart-plot-background {
+    -fx-background-color: rgba(247, 239, 224, 0.06);
+}
+
+
+.dashboard-bar-chart .chart-horizontal-grid-lines,
+.dashboard-bar-chart .chart-vertical-grid-lines {
+    -fx-stroke: rgba(247, 239, 224, 0.20);
+}
+
+
+.dashboard-bar-chart .axis {
+    -fx-tick-label-fill: #f7efe0;
+    -fx-font-size: 10px;
+}
+
+.dashboard-bar-chart .axis-label {
+    -fx-text-fill: #f7efe0;
+}
+
+.dashboard-bar-chart .axis-tick-mark,
+.dashboard-bar-chart .axis-minor-tick-mark {
+    -fx-stroke: #c9a86a;
+}
+
+
+.dashboard-bar-chart .default-color0.chart-bar {
+    -fx-bar-fill: #c9a86a;
+    -fx-background-radius: 5px 5px 0 0;
+}
+
+.dashboard-bar-chart .default-color0.chart-bar:hover {
+    -fx-bar-fill: #e0c990;
+}
+
+
+.best-selling-row {
+    -fx-min-height: 29px;
+    -fx-pref-height: 29px;
+    -fx-padding: 5px 0 5px 0;
+    -fx-border-color: transparent transparent rgba(201, 168, 106, 0.28) transparent;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.best-selling-row:hover {
+    -fx-background-color: rgba(201, 168, 106, 0.10);
+}
+
+.best-selling-cell {
+    -fx-text-fill: #f7efe0;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+}
+
+
+.dashboard-list-message {
+    -fx-text-fill: #f7efe0;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 15px;
+    -fx-padding: 12px 0 0 0;
+}

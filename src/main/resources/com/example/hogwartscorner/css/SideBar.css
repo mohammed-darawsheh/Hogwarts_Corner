@@ -1,0 +1,93 @@
+.toggle-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F7EFE0;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14.5px;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-padding: 11px 14px;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 12px;
+    -fx-max-width: infinity;
+    -fx-wrap-text: true;
+}
+
+
+.toggle-button:hover {
+    -fx-background-color: rgba(232, 223, 210, 0.08);
+}
+
+
+.toggle-button:selected {
+    -fx-background-color: #E8C97A;
+    -fx-text-fill: #311c10;
+    -fx-font-weight: bold;
+}
+
+
+.toggle-button:hover .button-icon {
+    -fx-fill: #FFF4BD;
+}
+
+
+
+.toggle-button .button-icon {
+    -fx-fill: #F5ECD7;
+    -fx-stroke: transparent;
+
+
+    -fx-max-width: 20px;
+    -fx-max-height: 20px;
+    -fx-pref-width: 20px;
+    -fx-pref-height: 20px;
+}
+
+
+.toggle-button:selected .button-icon {
+    -fx-fill: #311c10;
+}
+
+.nav-group-label {
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #c9a86a;
+    -fx-opacity: 0.85;
+}
+
+.sidebar-scroll,
+.sidebar-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll {
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.sidebar-scroll > .scroll-bar:vertical {
+    -fx-pref-width: 8px;
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll > .scroll-bar:vertical .track,
+.sidebar-scroll > .scroll-bar:vertical .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.sidebar-scroll > .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(232, 223, 210, 0.25);
+    -fx-background-radius: 4px;
+}
+
+.sidebar-scroll > .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: rgba(232, 223, 210, 0.4);
+}
+
+.sidebar-scroll > .scroll-bar:vertical .increment-button,
+.sidebar-scroll > .scroll-bar:vertical .decrement-button {
+    -fx-pref-height: 0;
+    -fx-opacity: 0;
+}

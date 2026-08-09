@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="720.0" prefWidth="1000.0" style="-fx-background-color: #F7EFE0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.SMDashboardController">
+
+    <stylesheets>
+        <URL value="@../css/TablePage.css" />
+        <URL value="@../css/Dashboard.css" />
+    </stylesheets>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="90.0" spacing="10.0">
+            <padding>
+                <Insets bottom="8.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <children>
+                <VBox alignment="CENTER_LEFT" maxWidth="Infinity" spacing="3.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label fx:id="welcomeUser" text="Welcome back" textFill="#422717">
+                            <font>
+                                <Font size="25.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <Label fx:id="dateLabel" alignment="CENTER_RIGHT" text="Date" textAlignment="RIGHT" textFill="#422717">
+                    <font>
+                        <Font size="20.0" />
+                    </font>
+                </Label>
+            </children>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" />
+            </padding>
+            <children>
+
+                <GridPane hgap="7.0" prefHeight="105.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="25.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints prefHeight="105.0" vgrow="ALWAYS" />
+                    </rowConstraints>
+                    <children>
+                        <VBox alignment="TOP_CENTER" spacing="4.0" style="-fx-background-color: #422717; -fx-background-radius: 20;">
+                            <padding>
+                                <Insets bottom="9.0" left="10.0" right="10.0" top="9.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER" spacing="8.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Active Items" textFill="#C9A86A" />
+                                        <SVGPath content="M5 3h14l2 4H3z M3 7v13h18V7 M9 11v6 M12 11v6 M15 11v6" fill="#C9A86A" scaleX="0.82" scaleY="0.82" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="activeItemsNumber" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 30px;" text="--" textFill="#C9A86A" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="TOP_CENTER" spacing="4.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="1">
+                            <padding>
+                                <Insets bottom="9.0" left="10.0" right="10.0" top="9.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER" spacing="8.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="This Month Revenue" textFill="#C9A86A" />
+                                        <SVGPath content="M 8.571429,0 C 6.680357,0 5.142857,1.5375 5.142857,3.428571 V 15.42857 c 0,1.89107 1.5375,3.42857 3.428572,3.42857 h 18.857142 c 1.891072,0 3.428572,-1.5375 3.428572,-3.42857 V 3.428571 C 30.857143,1.5375 29.319643,0 27.428571,0 Z M 18,5.14286 c 2.367857,0 4.285714,1.91785 4.285714,4.28571 0,2.36786 -1.917857,4.28572 -4.285714,4.28572 -2.367857,0 -4.285714,-1.91786 -4.285714,-4.28572 0,-2.36786 1.917857,-4.28571 4.285714,-4.28571 z M 8.571429,6.42857 V 3.857143 C 8.571429,3.621429 8.764286,3.428571 9,3.428571 h 2.571429 c 0.235714,0 0.433928,0.192858 0.401785,0.428572 C 11.780357,5.41071 10.548214,6.6375 9,6.83036 8.764286,6.85716 8.571429,6.66429 8.571429,6.42857 Z m 0,6 c 0,-0.23571 0.192857,-0.43393 0.428571,-0.40178 1.553571,0.19285 2.780357,1.425 2.973214,2.97321 0.02679,0.23571 -0.166071,0.42857 -0.401785,0.42857 H 9 C 8.764286,15.42857 8.571429,15.23571 8.571429,15 Z M 27,6.83036 C 25.446429,6.6375 24.219643,5.40536 24.026786,3.857143 24,3.621429 24.192857,3.428571 24.428571,3.428571 H 27 c 0.235714,0 0.428571,0.192858 0.428571,0.428572 V 6.42857 c 0,0.23572 -0.192857,0.43393 -0.428571,0.40179 z m 0.428571,5.59821 V 15 c 0,0.23571 -0.192857,0.42857 -0.428571,0.42857 h -2.571429 c -0.235714,0 -0.433928,-0.19286 -0.401785,-0.42857 0.192857,-1.55357 1.425,-2.78036 2.973214,-2.97321 0.235714,-0.0268 0.428571,0.16607 0.428571,0.40178 z m -24.857142,-6 c 0,-0.7125 -0.573215,-1.28571 -1.285715,-1.28571 C 0.573214,5.14286 0,5.71607 0,6.42857 V 20.57143 C 0,22.4625 1.5375,24 3.428571,24 h 21 c 0.7125,0 1.285715,-0.57321 1.285715,-1.28571 0,-0.7125 -0.573215,-1.28572 -1.285715,-1.28572 h -21 c -0.471428,0 -0.857142,-0.38571 -0.857142,-0.85714 z" fill="#C9A86A" scaleX="0.82" scaleY="0.82" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="revenueLabel" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 25px;" text="--" textFill="#C9A86A" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="TOP_CENTER" spacing="4.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="2">
+                            <padding>
+                                <Insets bottom="9.0" left="10.0" right="10.0" top="9.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER" spacing="8.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="This Month Sales" textFill="#C9A86A" />
+                                        <SVGPath content="m 20.891815,0.401875 8.388423,8.507285 c 1.567876,1.59052 1.567876,4.13761 0,5.72813 l -8.85256,8.9601 c -0.526399,0.53206 -1.38675,0.53772 -1.918809,0.0113 -0.53206,-0.5264 -0.53772,-1.38675 -0.01132,-1.91881 l 8.85256,-8.96576 c 0.520739,-0.5264 0.520739,-1.38109 0,-1.90749 L 18.956026,2.315004 c -0.526399,-0.53206 -0.520739,-1.392411 0.01132,-1.91881 0.532059,-0.526399 1.39241,-0.520738 1.918809,0.01132 z M 0,11.1789 V 3.622531 C 0,1.624479 1.624479,0 3.622531,0 h 7.556373 c 0.962235,0 1.884848,0.379234 2.564072,1.058458 l 8.150695,8.150692 c 1.415051,1.41505 1.415051,3.70744 0,5.12249 l -7.556373,7.55637 c -1.415051,1.41505 -3.707434,1.41505 -5.122485,0 L 1.064118,13.73732 C 0.384894,13.05809 0.00566,12.13548 0.00566,11.17324 Z M 8.150694,6.33943 c 0,-1.00186 -0.809409,-1.81127 -1.811265,-1.81127 -1.001856,0 -1.811265,0.80941 -1.811265,1.81127 0,1.00186 0.809409,1.81126 1.811265,1.81126 1.001856,0 1.811265,-0.8094 1.811265,-1.81126 z" fill="#C9A86A" scaleX="0.82" scaleY="0.82" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="monthlySalesLabel" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 30px;" text="--" textFill="#C9A86A" />
+                            </children>
+                        </VBox>
+
+                        <VBox alignment="TOP_CENTER" spacing="4.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="3">
+                            <padding>
+                                <Insets bottom="9.0" left="10.0" right="10.0" top="9.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER" spacing="8.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Stock Alerts" textFill="#C9A86A" />
+                                        <SVGPath content="m 12.801034,0 c 0.735,0 1.41,0.405 1.76,1.05 L 25.361033,21.050004 C 25.696033,21.67 25.681035,22.42 25.321019,23.025002 24.961022,23.630004 24.30602,24 23.60102,24 H 2.001033 c -0.705,0 -1.35999999,-0.369996 -1.71999999,-0.974998 -0.36,-0.605002 -0.375,-1.355002 -0.04,-1.974998 L 11.041034,1.05 c 0.35,-0.645 1.025,-1.05 1.76,-1.05 z m 0,17.600003 c -0.885,0 -1.6,0.714999 -1.6,1.599998 0,0.884999 0.715,1.600003 1.6,1.600003 0.885,0 1.6,-0.715004 1.6,-1.600003 0,-0.884999 -0.715,-1.599998 -1.6,-1.599998 z m 0,-9.600003 c -0.91,0 -1.635,0.775001 -1.57,1.685001 l 0.37,5.2 c 0.045,0.625 0.57,1.115 1.195,1.115 0.63,0 1.15,-0.485 1.195,-1.115 l 0.37,-5.2 C 14.426034,8.775001 13.706034,8 12.791034,8 Z" fill="#C9A86A" scaleX="0.82" scaleY="0.82" />
+                                    </children>
+                                </HBox>
+                                <Label fx:id="stockAlertsNumber" alignment="CENTER" maxWidth="Infinity" style="-fx-font-size: 30px;" text="--" textFill="#C9A86A" />
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+
+                <GridPane hgap="7.0" prefHeight="300.0" VBox.vgrow="ALWAYS">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints vgrow="ALWAYS" />
+                    </rowConstraints>
+                    <children>
+
+                        <VBox spacing="8.0" style="-fx-background-color: #422717; -fx-background-radius: 20;">
+                            <padding>
+                                <Insets bottom="12.0" left="12.0" right="12.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label style="-fx-font-size: 23px; -fx-font-weight: bold;" text="Stock Attention" textFill="#C9A86A" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Button fx:id="manageItemsButton" mnemonicParsing="false" onAction="#openSectionItems" prefHeight="30.0" prefWidth="120.0" text="Manage Items" />
+                                    </children>
+                                </HBox>
+
+                                <TableView fx:id="stockAlertsTable" prefHeight="230.0" VBox.vgrow="ALWAYS">
+                                    <columns>
+                                        <TableColumn fx:id="alertSkuColumn" prefWidth="92.0" text="SKU" />
+                                        <TableColumn fx:id="alertNameColumn" prefWidth="145.0" text="Item" />
+                                        <TableColumn fx:id="alertStockColumn" prefWidth="58.0" text="Stock" />
+                                        <TableColumn fx:id="alertThresholdColumn" prefWidth="78.0" text="Low At" />
+                                        <TableColumn fx:id="alertStatusColumn" prefWidth="105.0" text="Status" />
+                                    </columns>
+                                    <placeholder>
+                                        <Label fx:id="stockTableMessage" text="No stock alerts" textFill="#F7EFE0" />
+                                    </placeholder>
+                                </TableView>
+                            </children>
+                        </VBox>
+
+
+                        <VBox spacing="5.0" style="-fx-background-color: #422717; -fx-background-radius: 20;" GridPane.columnIndex="1">
+                            <padding>
+                                <Insets bottom="8.0" left="10.0" right="10.0" top="10.0" />
+                            </padding>
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                    <children>
+                                        <Label fx:id="salesChartTitle" maxWidth="Infinity" style="-fx-font-size: 23px; -fx-font-weight: bold;" text="Section Sales for This Week" textFill="#C9A86A" HBox.hgrow="ALWAYS" />
+                                        <ChoiceBox fx:id="salesPeriodChoice" prefHeight="30.0" prefWidth="125.0" />
+                                    </children>
+                                </HBox>
+
+                                <Label fx:id="noSalesMessage" managed="false" style="-fx-font-size: 16px;" text="No sales yet!" textFill="#F7EFE0" visible="false" />
+
+                                <BarChart fx:id="sectionSalesChart" animated="false" legendVisible="false" prefHeight="235.0" VBox.vgrow="ALWAYS">
+                                    <xAxis>
+                                        <CategoryAxis side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis side="LEFT" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </VBox>
+                    </children>
+                </GridPane>
+
+
+                <VBox prefHeight="205.0" style="-fx-background-color: #422717; -fx-background-radius: 20;">
+                    <padding>
+                        <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                    </padding>
+                    <children>
+                        <Label style="-fx-font-size: 24px; -fx-font-weight: bold;" text="This Month Best-Selling Items" textFill="#C9A86A" />
+
+                        <GridPane prefHeight="30.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333" />
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333" />
+                            </columnConstraints>
+                            <children>
+                                <Label maxWidth="Infinity" style="-fx-font-size: 15px; -fx-font-weight: bold;" text="SKU" textFill="#F7EFE0" />
+                                <Label maxWidth="Infinity" style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Name" textFill="#F7EFE0" GridPane.columnIndex="1" />
+                                <Label maxWidth="Infinity" style="-fx-font-size: 15px; -fx-font-weight: bold;" text="Units Sold" textFill="#F7EFE0" GridPane.columnIndex="2" />
+                            </children>
+                            <rowConstraints>
+                                <RowConstraints />
+                            </rowConstraints>
+                        </GridPane>
+
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="122.0" stylesheets="@../css/ScrollPane.css" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox fx:id="bestSellingItemsBox" spacing="0.0" />
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

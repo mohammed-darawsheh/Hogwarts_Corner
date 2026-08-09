@@ -1,0 +1,57 @@
+
+.choice-box {
+    -fx-background-color: #EEDC82;
+    -fx-background-radius: 10px;
+    -fx-border-color: #422717;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px 10px 5px 10px;
+}
+
+
+.choice-box > .label {
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+}
+
+
+.choice-box > .arrow-button > .arrow {
+    -fx-background-color: #422717;
+}
+
+
+.choice-box .context-menu {
+    -fx-background-color: #422717;
+    -fx-background-radius: 10px;
+    -fx-border-color: #55331E;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-padding: 5px 0px 5px 0px;
+}
+
+
+.choice-box .menu-item {
+    -fx-padding: 6px 15px 6px 15px;
+}
+
+
+.choice-box .menu-item > .label {
+    -fx-text-fill: #EEDC82;
+    -fx-font-family: "Century Gothic";
+    -fx-font-size: 14px;
+}
+
+
+
+
+.choice-box .menu-item:focused,
+.choice-box .menu-item:hover {
+    -fx-background-color: #EEDC82;
+}
+
+
+.choice-box .menu-item:focused > .label,
+.choice-box .menu-item:hover > .label {
+    -fx-text-fill: #2D1A10;
+}

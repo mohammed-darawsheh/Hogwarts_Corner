@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox minWidth="-Infinity" prefHeight="340.0" prefWidth="400.0"
+      spacing="8.0" style="-fx-background-color: F7EFE0;"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hogwartscorner.controller.EditCustomerFormController">
+   <children>
+      <Label fx:id="formTitle" prefHeight="52.0" prefWidth="390.0"
+             style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25;"
+             text="Edit Customer" textFill="#422717" />
+
+      <VBox spacing="3.0">
+         <children>
+            <Label style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;"
+                   text="First name" textFill="#422717" />
+            <TextField fx:id="firstName" promptText="First name"
+                       stylesheets="@../css/TextField.css" />
+         </children>
+         <padding>
+            <Insets right="10.0" />
+         </padding>
+      </VBox>
+
+      <VBox spacing="3.0">
+         <children>
+            <Label style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;"
+                   text="Last name" textFill="#422717" />
+            <TextField fx:id="lastName" promptText="Last name"
+                       stylesheets="@../css/TextField.css" />
+         </children>
+         <padding>
+            <Insets right="10.0" />
+         </padding>
+      </VBox>
+
+      <VBox spacing="3.0">
+         <children>
+            <Label style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;"
+                   text="Phone number" textFill="#422717" />
+            <TextField fx:id="phoneNumber" promptText="0590000000"
+                       stylesheets="@../css/TextField.css" />
+            <Label fx:id="phoneWarning" alignment="TOP_LEFT"
+                   minHeight="18.0" prefHeight="18.0" prefWidth="390.0"
+                   style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 12;"
+                   textFill="RED" />
+         </children>
+         <padding>
+            <Insets right="10.0" />
+         </padding>
+      </VBox>
+
+      <GridPane hgap="10.0" prefHeight="48.0" prefWidth="379.0"
+                stylesheets="@../css/Button.css">
+         <children>
+            <HBox alignment="CENTER" spacing="10.0"
+                  GridPane.columnIndex="0">
+               <children>
+                  <Button fx:id="cancelBtn" mnemonicParsing="false"
+                          prefHeight="38.0" prefWidth="125.0"
+                          style="-fx-font-size: 15;" text="Cancel" />
+                  <Button fx:id="saveBtn" mnemonicParsing="false"
+                          prefHeight="38.0" prefWidth="125.0"
+                          style="-fx-font-size: 15;" text="Save" />
+               </children>
+            </HBox>
+         </children>
+      </GridPane>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="10.0" top="5.0" />
+   </padding>
+</VBox>

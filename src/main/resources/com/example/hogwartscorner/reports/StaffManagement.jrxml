@@ -1,0 +1,638 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="StaffManagement" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="49900f60-7460-4da1-b6f1-05d35b3b1a41">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="GiftShopConn.jrdax"/>
+
+    <style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+
+    <style name="Table_CH" mode="Opaque" backcolor="#422717">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+
+    <style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+
+    <dataset name="StaffDetails" uuid="7a0c42d1-b520-468f-ab87-bedbc93aa380">
+        <query language="SQL"><![CDATA[
+SELECT
+    sm.first_name || ' ' || sm.last_name AS "Employee name",
+    sm.phone_number AS "Phone number",
+
+    CASE sm.staff_role::text
+        WHEN 'general_manager' THEN 'General Manager'
+        WHEN 'section_manager' THEN 'Section Manager'
+        WHEN 'cashier' THEN 'Cashier'
+        ELSE sm.staff_role::text
+    END AS "Role",
+
+    CASE sm.staff_state::text
+        WHEN 'ACTIVE' THEN 'Active'
+        ELSE 'Inactive'
+    END AS "Status",
+
+    sm.hire_date AS "Hire date",
+    sm.salary AS "Salary",
+
+    CASE sm.staff_role::text
+        WHEN 'general_manager' THEN 'Store Management'
+        WHEN 'cashier' THEN COALESCE(c.shift_type::text, 'Not Assigned')
+        WHEN 'section_manager' THEN
+            COALESCE(
+                sec.name || ' (' || sec.code || ')',
+                'Not Assigned'
+            )
+        ELSE 'Not Assigned'
+    END AS "Assignment"
+
+FROM gift_shop.staff_member sm
+
+LEFT JOIN gift_shop.cashier c
+    ON c.staff_id = sm.staff_id
+
+LEFT JOIN gift_shop.section_manager mgr
+    ON mgr.staff_id = sm.staff_id
+
+LEFT JOIN gift_shop."manager-section" ms
+    ON ms.manager_id = mgr.manager_id
+
+LEFT JOIN gift_shop."section" sec
+    ON sec.section_id = ms.section_id
+
+ORDER BY
+    CASE sm.staff_role::text
+        WHEN 'general_manager' THEN 1
+        WHEN 'section_manager' THEN 2
+        WHEN 'cashier' THEN 3
+        ELSE 4
+    END,
+    sm.staff_id;
+]]></query>
+
+        <field name="Employee name" class="java.lang.String"/>
+        <field name="Phone number" class="java.lang.String"/>
+        <field name="Role" class="java.lang.String"/>
+        <field name="Status" class="java.lang.String"/>
+        <field name="Hire date" class="java.sql.Date"/>
+        <field name="Salary" class="java.math.BigDecimal"/>
+        <field name="Assignment" class="java.lang.String"/>
+    </dataset>
+
+    <dataset name="CashierActivity" uuid="a356a69d-6765-4a89-bff1-8ed4afd5c60b">
+        <parameter name="startDate" class="java.sql.Date"/>
+        <parameter name="endDate" class="java.sql.Date"/>
+
+        <query language="SQL"><![CDATA[
+WITH sale_totals AS (
+    SELECT
+        s.sale_id,
+        s.cashier_id,
+        SUM(si.quantity) AS items_sold,
+        SUM(si.unit_price * si.quantity) AS subtotal,
+
+        GREATEST(
+            SUM(si.unit_price * si.quantity)
+            - (s.redeemed_points * 0.05),
+            0
+        ) AS net_total
+
+    FROM gift_shop.sale s
+
+    JOIN gift_shop.sale_item si
+        ON si.sale_id = s.sale_id
+
+    WHERE s.sale_date >= $P{startDate}
+      AND s.sale_date <= $P{endDate}
+
+    GROUP BY
+        s.sale_id,
+        s.cashier_id,
+        s.redeemed_points
+),
+
+cashier_metrics AS (
+    SELECT
+        cashier_id,
+        COUNT(sale_id) AS sales_count,
+        COALESCE(SUM(items_sold), 0) AS items_sold,
+        COALESCE(SUM(net_total), 0) AS revenue
+
+    FROM sale_totals
+
+    GROUP BY cashier_id
+)
+
+SELECT
+    sm.first_name || ' ' || sm.last_name AS "Cashier",
+    c.shift_type::text AS "Shift type",
+    COALESCE(cm.sales_count, 0) AS "Sales count",
+    COALESCE(cm.items_sold, 0) AS "Items sold",
+    ROUND(COALESCE(cm.revenue, 0), 2) AS "Revenue",
+
+    CASE
+        WHEN COALESCE(cm.sales_count, 0) = 0
+            THEN 0.00
+        ELSE ROUND(cm.revenue / cm.sales_count, 2)
+    END AS "Average sale"
+
+FROM gift_shop.cashier c
+
+JOIN gift_shop.staff_member sm
+    ON sm.staff_id = c.staff_id
+
+LEFT JOIN cashier_metrics cm
+    ON cm.cashier_id = c.cashier_id
+
+ORDER BY
+    "Revenue" DESC,
+    "Cashier";
+]]></query>
+
+        <field name="Cashier" class="java.lang.String"/>
+        <field name="Shift type" class="java.lang.String"/>
+        <field name="Sales count" class="java.lang.Long"/>
+        <field name="Items sold" class="java.lang.Long"/>
+        <field name="Revenue" class="java.math.BigDecimal"/>
+        <field name="Average sale" class="java.math.BigDecimal"/>
+    </dataset>
+
+    <parameter name="startDate" class="java.sql.Date"/>
+    <parameter name="endDate" class="java.sql.Date"/>
+
+    <query language="SQL"><![CDATA[
+SELECT
+    COUNT(*) AS "Total staff",
+
+    COUNT(*) FILTER (
+        WHERE staff_state::text = 'ACTIVE'
+    ) AS "Active staff",
+
+    COUNT(*) FILTER (
+        WHERE staff_state::text = 'INACTIVE'
+    ) AS "Inactive staff",
+
+    COALESCE(SUM(salary), 0) AS "Monthly salary"
+
+FROM gift_shop.staff_member;
+]]></query>
+
+    <field name="Total staff" class="java.lang.Long"/>
+    <field name="Active staff" class="java.lang.Long"/>
+    <field name="Inactive staff" class="java.lang.Long"/>
+    <field name="Monthly salary" class="java.math.BigDecimal"/>
+
+    <background splitType="Stretch"/>
+
+    <title height="280" splitType="Stretch">
+
+        <element kind="rectangle" uuid="4385eb7a-c888-49a3-9b17-be4f62f3bf16" x="-20" y="0" width="595" height="9" backcolor="#422717">
+            <pen lineStyle="Solid"/>
+        </element>
+
+        <element kind="image" uuid="25c819f7-6222-4068-ad2c-b2e7efa372e7" x="0" y="18" width="72" height="72">
+            <expression><![CDATA[
+getClass().getResourceAsStream(
+    "/com/example/hogwartscorner/images/logo.png"
+)
+]]></expression>
+        </element>
+
+        <element kind="staticText" uuid="c7262f36-e2c4-4ad8-9614-67bd3d929fb7" x="96" y="22" width="459" height="27" forecolor="#422717" fontName="Century Gothic" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[HOGWARTS CORNER]]></text>
+        </element>
+
+        <element kind="staticText" uuid="f9c3e412-c854-496a-a6e7-b6905416895c" x="96" y="50" width="459" height="27" forecolor="#422717" fontName="Century Gothic" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+            <text><![CDATA[STAFF MANAGEMENT REPORT]]></text>
+        </element>
+
+        <element kind="staticText" uuid="af78f244-a93f-4a79-b2a8-b4da61dbb670" x="355" y="78" width="55" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" bold="true" hTextAlign="Right" vTextAlign="Middle">
+            <text><![CDATA[Period:]]></text>
+        </element>
+
+        <element kind="textField" uuid="4db951cf-0ee6-4bb3-8b81-4fde0dd1128e" x="415" y="78" width="140" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" hTextAlign="Right" vTextAlign="Middle">
+            <expression><![CDATA[
+new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{startDate})
++ " - "
++ new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{endDate})
+]]></expression>
+        </element>
+
+        <element kind="rectangle" uuid="80fd1c81-ad09-4800-a7d1-503cd9fd1a45" x="-20" y="102" width="595" height="9" backcolor="#422717">
+            <pen lineStyle="Solid"/>
+        </element>
+
+        <element kind="rectangle" uuid="26bb9d58-cd9f-40b9-8649-8998b64d93d9" x="0" y="126" width="265" height="62" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+
+        <element kind="staticText" uuid="edce55e7-004c-4da8-97ed-fc55656c1665" x="12" y="136" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true">
+            <text><![CDATA[Total staff]]></text>
+        </element>
+
+        <element kind="textField" uuid="feba8f0b-95ab-4635-91b2-d800a7b333b7" x="12" y="155" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle">
+            <expression><![CDATA[$F{Total staff}]]></expression>
+        </element>
+
+        <element kind="rectangle" uuid="00d532dc-0348-4c0a-9caa-834ddbb439e3" x="290" y="126" width="265" height="62" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+
+        <element kind="staticText" uuid="22c355ef-8b52-4f19-a1e6-a7b049cc4029" x="302" y="136" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true">
+            <text><![CDATA[Active staff]]></text>
+        </element>
+
+        <element kind="textField" uuid="e53af713-5e92-4bf6-955f-1e72ac1912e5" x="302" y="155" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle">
+            <expression><![CDATA[$F{Active staff}]]></expression>
+        </element>
+
+        <element kind="rectangle" uuid="f5301f37-cc21-416f-90d6-388ce1df49ff" x="0" y="205" width="265" height="62" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+
+        <element kind="staticText" uuid="2411029e-4013-427b-8c65-e33f0f17cf66" x="12" y="215" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true">
+            <text><![CDATA[Inactive staff]]></text>
+        </element>
+
+        <element kind="textField" uuid="14d40663-fef6-4dcf-adcf-51c707da10b0" x="12" y="234" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle">
+            <expression><![CDATA[$F{Inactive staff}]]></expression>
+        </element>
+
+        <element kind="rectangle" uuid="4a657ded-23b4-4b60-801a-45ed5274e536" x="290" y="205" width="265" height="62" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+
+        <element kind="staticText" uuid="c2be3773-7d4d-4fdc-9100-d107ad7e1cbb" x="302" y="215" width="200" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true">
+            <text><![CDATA[Total monthly salary]]></text>
+        </element>
+
+        <element kind="textField" uuid="627911b2-b4ae-4925-b6a3-27a6ebe5ff58" x="302" y="234" width="220" height="26" forecolor="#F7EFE0"  fontSize="16.0" pattern="₪#,##0.00" blankWhenNull="true" vTextAlign="Middle">
+            <expression><![CDATA[$F{Monthly salary}]]></expression>
+        </element>
+
+    </title>
+
+    <detail>
+
+        <band height="110" splitType="Stretch">
+
+            <element kind="staticText" uuid="1e90e1ba-018a-407d-8df6-102d255f8c8f" x="0" y="5" width="555" height="24" forecolor="#422717" fontName="Century Gothic" fontSize="15.0" bold="true">
+                <text><![CDATA[STAFF DETAILS]]></text>
+            </element>
+
+            <element kind="component" uuid="1b36338f-a85b-4ee5-a7cb-7cd692f8b60b" x="0" y="32" width="555" height="77">
+
+                <component kind="table">
+
+                    <datasetRun uuid="5680eb3f-dea3-4f7a-bf5b-3865e60f7fa0" subDataset="StaffDetails">
+                        <connectionExpression><![CDATA[
+$P{REPORT_CONNECTION}
+]]></connectionExpression>
+                    </datasetRun>
+
+                    <column kind="single" uuid="805aa079-fdac-469c-8fda-bbfc3d5abde5" width="105">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="50a5c3fd-0318-4e92-8d3c-8ca28679943b" x="0" y="0" width="105" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Employee name]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="a804a77f-0968-4fda-94b1-aefe8d06477c" x="0" y="0" width="105" height="28" fontName="Century Gothic" fontSize="8.5" textAdjust="ScaleFont" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Employee name}
+]]></expression>
+                                <box padding="4"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="f134b3fd-dee8-43aa-bafa-17f3c5f3c648" width="85">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="2912123a-1091-485d-aa10-a5103c4df064" x="0" y="0" width="85" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Phone number]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="28e36b91-855a-4247-b23b-7a707fc381da" x="0" y="0" width="85" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Phone number}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="2d231397-b5b1-43bf-b289-d2fc772ca356" width="70">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="58ddd219-5a38-4e88-a16d-8435c62609b5" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Role]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="2e2fc5b7-ca5f-4307-bebc-e2a933d2c764" x="0" y="0" width="70" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Role}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="b179ea91-2b67-4b6b-925e-b2c9e8067470" width="55">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="c14c7e30-754c-47d2-90d3-58489d15c2d7" x="0" y="0" width="55" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Status]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="d056a436-3cf5-4b7c-9b78-3720d9192802" x="0" y="0" width="55" height="28" fontName="Century Gothic" fontSize="8.5" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Status}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="325a37ef-d39d-4b51-8643-4ded490c4572" width="65">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="73df4d24-4941-4f28-a4ae-0a6a354fa10e" x="0" y="0" width="65" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Hire date]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="ec8a2f6b-fb4a-4ef3-b21c-1938e91c5c47" x="0" y="0" width="65" height="28" fontName="Century Gothic" fontSize="8.0" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Hire date}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="4e4250ba-4802-4b3d-ad5c-300e331574e8" width="70">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="2e40a6c7-0ef3-405c-b8ad-111c5c3af9d4" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Salary]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="990b0753-7eae-4c92-965b-12e9534aba3b" x="0" y="0" width="70" height="28"  fontSize="8.0" pattern="₪#,##0.00" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Salary}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="cb52a5a3-450d-434f-a5d7-d1d6731094f1" width="105">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="51d23dc0-d50d-4944-83e1-6440dbf5d76a" x="0" y="0" width="105" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Assignment]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="6f6b949d-5249-4076-9e72-d285dec209cb" x="0" y="0" width="105" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Assignment}
+]]></expression>
+                                <box padding="4"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                </component>
+
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+
+            </element>
+
+        </band>
+
+        <band height="112" splitType="Stretch">
+
+            <element kind="staticText" uuid="155b5dd9-4da2-4cdc-8432-bdea52fa2036" x="0" y="8" width="555" height="24" forecolor="#422717" fontName="Century Gothic" fontSize="15.0" bold="true">
+                <text><![CDATA[CASHIER ACTIVITY - SELECTED PERIOD]]></text>
+            </element>
+
+            <element kind="component" uuid="f534afce-5f11-432c-ba9a-49f2bd16c006" x="0" y="35" width="555" height="76">
+
+                <component kind="table">
+
+                    <datasetRun uuid="b954d935-772b-4954-be94-807298f70f62" subDataset="CashierActivity">
+                        <connectionExpression><![CDATA[
+$P{REPORT_CONNECTION}
+]]></connectionExpression>
+
+                        <parameter name="startDate">
+                            <expression><![CDATA[
+$P{startDate}
+]]></expression>
+                        </parameter>
+
+                        <parameter name="endDate">
+                            <expression><![CDATA[
+$P{endDate}
+]]></expression>
+                        </parameter>
+                    </datasetRun>
+
+                    <column kind="single" uuid="816c8ff8-78bc-4021-aee0-fe444250d315" width="125">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="ffa3e85c-7b62-4007-acd9-7c48deca5264" x="0" y="0" width="125" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Cashier]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="df1a6592-b984-49bd-90b8-3c3aa32a2bd1" x="0" y="0" width="125" height="28" fontName="Century Gothic" fontSize="8.5" textAdjust="ScaleFont" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Cashier}
+]]></expression>
+                                <box padding="4"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="360dfd79-c311-4d50-a6c2-cd768292b4e8" width="105">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="00819b3e-aa27-41a4-ba80-cf48b4ca2b95" x="0" y="0" width="105" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Shift type]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="e16c39fc-038c-423b-8d3a-53e40365bd0c" x="0" y="0" width="105" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Shift type}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="e13f54bc-3412-4e63-b684-b2de2a7acc3d" width="70">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="7809c3e3-bd6a-4b9e-b40e-196ede2297b7" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Sales count]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="9edcf1b2-ea88-40b5-a520-501347abaa3a" x="0" y="0" width="70" height="28" fontName="Century Gothic" fontSize="8.5" pattern="#,##0" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Sales count}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="fa6b1f9c-663e-45d6-917a-f1a56fd85834" width="70">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="d14b5b18-921e-4a6d-bd98-b611a033a3b1" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Items sold]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="1d0abda2-653a-4013-b4d6-a48a9a535a60" x="0" y="0" width="70" height="28" fontName="Century Gothic" fontSize="8.5" pattern="#,##0" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Items sold}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="5cbcfc1c-d5c1-4626-aa80-7eb508d57e45" width="92">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="831b71b3-31d3-4427-ac2c-a5556d40bb7d" x="0" y="0" width="92" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Revenue]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="15863ae0-16a7-404b-96e1-66da8a96c30a" x="0" y="0" width="92" height="28" fontSize="8.0" pattern="₪#,##0.00" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Revenue}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                    <column kind="single" uuid="3994604d-9c69-48ba-b95f-922f3b3ffd1e" width="93">
+
+                        <columnHeader height="42" style="Table_CH">
+                            <element kind="staticText" uuid="b724c5b2-ee0a-4ca7-8fca-7b802f01f060" x="0" y="0" width="93" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Average sale]]></text>
+                                <box padding="3"/>
+                            </element>
+                        </columnHeader>
+
+                        <detailCell height="28" style="Table_TD">
+                            <element kind="textField" uuid="bca790bb-89e5-486b-b547-960296702eb8" x="0" y="0" width="93" height="28" fontSize="8.0" pattern="₪#,##0.00" hTextAlign="Center" vTextAlign="Middle">
+                                <expression><![CDATA[
+$F{Average sale}
+]]></expression>
+                                <box padding="3"/>
+                            </element>
+                        </detailCell>
+
+                    </column>
+
+                </component>
+
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+
+            </element>
+
+        </band>
+
+    </detail>
+
+    <pageFooter height="0" splitType="Stretch"/>
+
+    <summary height="50" splitType="Stretch">
+
+        <element kind="image" uuid="f9b0cf48-49ec-4bf8-aabc-979fd24d40cc" x="507" y="5" width="43" height="35">
+            <expression><![CDATA[
+getClass().getResourceAsStream(
+    "/com/example/hogwartscorner/images/icon1.png"
+)
+]]></expression>
+        </element>
+
+    </summary>
+
+</jasperReport>

@@ -1,0 +1,391 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="StoreHealth" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="28576555-8b48-41e8-8dcc-fdefde13c83b">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="GiftShopConn.jrdax"/>
+    <style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_CH" mode="Opaque" backcolor="#422717">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <dataset name="TableData" uuid="4c952404-6c0b-4943-810b-c027ce5ec3e5">
+        <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+        <property name="com.jaspersoft.studio.data.defaultdataadapter" value="GiftShopConn.jrdax"/>
+        <parameter name="startDate" class="java.sql.Date"/>
+        <parameter name="endDate" class="java.sql.Date"/>
+        <query language="SQL"><![CDATA[WITH sale_totals AS (
+    SELECT sale_id, SUM(unit_price * quantity) AS subtotal
+    FROM gift_shop.sale_item
+    GROUP BY sale_id
+),
+sale_item_revenue AS (
+    SELECT
+        si.item_id,
+        (si.unit_price * si.quantity) AS line_gross,
+        st.subtotal,
+        GREATEST(st.subtotal - (s.redeemed_points * 0.05), 0) AS sale_net,
+        (i.cost_price * si.quantity) AS total_cost
+    FROM gift_shop.sale s
+    JOIN gift_shop.sale_item si ON si.sale_id = s.sale_id
+    JOIN sale_totals st ON st.sale_id = s.sale_id
+    JOIN gift_shop.item i ON i.item_id = si.item_id
+    WHERE s.sale_date >= $P{startDate} AND s.sale_date <= $P{endDate}
+),
+item_financials AS (
+    SELECT
+        item_id,
+        SUM(CASE WHEN subtotal > 0 THEN line_gross * sale_net / subtotal ELSE 0 END) AS revenue,
+        SUM(total_cost) AS cost
+    FROM sale_item_revenue
+    GROUP BY item_id
+),
+section_summary AS (
+    SELECT
+        COALESCE(sec.name, 'Unassigned') AS section_name,
+        COUNT(i.item_id) AS items_count,
+        SUM(i.stock_quantity) AS total_stock,
+        SUM(CASE WHEN i.stock_quantity <= i.low_stock_threshold THEN 1 ELSE 0 END) AS low_stock_count,
+        COALESCE(SUM(ifn.revenue), 0) AS revenue,
+        COALESCE(SUM(ifn.revenue), 0) - COALESCE(SUM(ifn.cost), 0) AS profit
+    FROM gift_shop.item i
+    LEFT JOIN gift_shop."section-item" sec_item ON sec_item.item_id = i.item_id
+    LEFT JOIN gift_shop."section" sec ON sec.section_id = sec_item.section_id
+    LEFT JOIN item_financials ifn ON ifn.item_id = i.item_id
+    GROUP BY COALESCE(sec.name, 'Unassigned')
+)
+SELECT
+    section_name AS "Section name",
+    items_count AS "Items count",
+    total_stock AS "Total stock",
+    low_stock_count AS "Low stock count",
+    ROUND(revenue, 2) AS "Revenue",
+    ROUND(profit, 2) AS "Profit",
+    CASE
+        WHEN SUM(profit) OVER () = 0 THEN 0.00
+        ELSE ROUND((profit / SUM(profit) OVER ()) * 100, 2)
+    END AS "Profit percentage"
+FROM section_summary
+ORDER BY "Revenue" DESC, "Section name";]]></query>
+        <field name="Section name" class="java.lang.String">
+            <property name="com.jaspersoft.studio.field.name" value="Section name"/>
+            <property name="com.jaspersoft.studio.field.label" value="Section name"/>
+        </field>
+        <field name="Items count" class="java.lang.Long">
+            <property name="com.jaspersoft.studio.field.name" value="Items count"/>
+            <property name="com.jaspersoft.studio.field.label" value="Items count"/>
+        </field>
+        <field name="Total stock" class="java.lang.Long">
+            <property name="com.jaspersoft.studio.field.name" value="Total stock"/>
+            <property name="com.jaspersoft.studio.field.label" value="Total stock"/>
+        </field>
+        <field name="Low stock count" class="java.lang.Long">
+            <property name="com.jaspersoft.studio.field.name" value="Low stock count"/>
+            <property name="com.jaspersoft.studio.field.label" value="Low stock count"/>
+        </field>
+        <field name="Revenue" class="java.math.BigDecimal">
+            <property name="com.jaspersoft.studio.field.name" value="Revenue"/>
+            <property name="com.jaspersoft.studio.field.label" value="Revenue"/>
+        </field>
+        <field name="Profit" class="java.math.BigDecimal">
+            <property name="com.jaspersoft.studio.field.name" value="Profit"/>
+            <property name="com.jaspersoft.studio.field.label" value="Profit"/>
+        </field>
+        <field name="Profit percentage" class="java.math.BigDecimal">
+            <property name="com.jaspersoft.studio.field.name" value="Profit percentage"/>
+            <property name="com.jaspersoft.studio.field.label" value="Profit percentage"/>
+        </field>
+    </dataset>
+    <parameter name="startDate" class="java.sql.Date"/>
+    <parameter name="endDate" class="java.sql.Date"/>
+    <query language="SQL"><![CDATA[WITH sale_totals AS (
+    SELECT sale_id, SUM(unit_price * quantity) AS subtotal
+    FROM gift_shop.sale_item
+    GROUP BY sale_id
+),
+sale_metrics AS (
+    SELECT
+        COUNT(s.sale_id) AS total_sales,
+        COALESCE(SUM(GREATEST(COALESCE(st.subtotal, 0) - (s.redeemed_points * 0.05), 0)), 0) AS revenue
+    FROM gift_shop.sale s
+    LEFT JOIN sale_totals st ON st.sale_id = s.sale_id
+    WHERE s.sale_date >= $P{startDate} AND s.sale_date <= $P{endDate}
+),
+item_metrics AS (
+    SELECT
+        COALESCE(SUM(si.quantity), 0) AS items_sold,
+        COALESCE(SUM(i.cost_price * si.quantity), 0) AS total_cost
+    FROM gift_shop.sale s
+    JOIN gift_shop.sale_item si ON s.sale_id = si.sale_id
+    JOIN gift_shop.item i ON i.item_id = si.item_id
+    WHERE s.sale_date >= $P{startDate} AND s.sale_date <= $P{endDate}
+),
+inventory_metrics AS (
+    SELECT COUNT(item_id) AS low_stock
+    FROM gift_shop.item
+    WHERE stock_quantity <= low_stock_threshold
+),
+section_metrics AS (
+    SELECT COUNT(section_id) AS total_sections
+    FROM gift_shop."section"
+)
+SELECT
+    sm.total_sales AS "Total sales",
+    ROUND(sm.revenue, 2) AS "Revenue",
+    ROUND(sm.revenue - im.total_cost, 2) AS "Profit",
+    im.items_sold AS "Items sold",
+    inv.low_stock AS "Low stock",
+    sec.total_sections AS "Sections"
+FROM sale_metrics sm
+CROSS JOIN item_metrics im
+CROSS JOIN inventory_metrics inv
+CROSS JOIN section_metrics sec;]]></query>
+    <field name="Total sales" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.name" value="Total sales"/>
+        <property name="com.jaspersoft.studio.field.label" value="Total sales"/>
+    </field>
+    <field name="Revenue" class="java.math.BigDecimal">
+        <property name="com.jaspersoft.studio.field.name" value="Revenue"/>
+        <property name="com.jaspersoft.studio.field.label" value="Revenue"/>
+    </field>
+    <field name="Profit" class="java.math.BigDecimal">
+        <property name="com.jaspersoft.studio.field.name" value="Profit"/>
+        <property name="com.jaspersoft.studio.field.label" value="Profit"/>
+    </field>
+    <field name="Items sold" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.name" value="Items sold"/>
+        <property name="com.jaspersoft.studio.field.label" value="Items sold"/>
+    </field>
+    <field name="Low stock" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.name" value="Low stock"/>
+        <property name="com.jaspersoft.studio.field.label" value="Low stock"/>
+    </field>
+    <field name="Sections" class="java.lang.Long">
+        <property name="com.jaspersoft.studio.field.name" value="Sections"/>
+        <property name="com.jaspersoft.studio.field.label" value="Sections"/>
+    </field>
+    <background splitType="Stretch"/>
+    <title height="97" splitType="Stretch">
+        <element kind="staticText" uuid="c4a9b4c3-8784-4bc5-9a4c-7d6b8d597a22" x="0" y="24" width="559" height="30" fontName="Century Gothic" fontSize="20.0" bold="true" hTextAlign="Center">
+            <text><![CDATA[STORE HEALTH REPORT]]></text>
+        </element>
+        <element kind="rectangle" uuid="f5082a86-35cb-4572-b858-51fc61e544b9" x="-19" y="88" width="593" height="9" backcolor="#422717">
+            <pen lineStyle="Solid"/>
+        </element>
+        <element kind="rectangle" uuid="e191c60d-d912-4c11-bd1d-c8b16cb2f466" x="-20" y="0" width="595" height="9" backcolor="#422717">
+            <pen lineStyle="Solid"/>
+        </element>
+        <element kind="staticText" uuid="6fc6279a-987a-4e2c-9a80-9a13e9487c0c" x="-1" y="24" width="59" height="26" fontName="Century Gothic" fontSize="15.0" bold="false" hTextAlign="Center">
+            <text><![CDATA[From :]]></text>
+        </element>
+        <element kind="textField" uuid="2879b8d2-441d-4305-a636-e1b5da0b835b" x="60" y="24" width="100" height="26" fontName="Century Gothic" fontSize="15.0" pattern="yyyy-MM-dd" blankWhenNull="true" hTextAlign="Center">
+            <expression><![CDATA[$P{startDate}]]></expression>
+        </element>
+        <element kind="staticText" uuid="36812308-f7f2-4103-87fd-2129e83af30e" x="0" y="50" width="57" height="26" fontName="Century Gothic" fontSize="15.0" bold="false" hTextAlign="Center">
+            <text><![CDATA[To :]]></text>
+        </element>
+        <element kind="textField" uuid="18f35a3d-d891-4365-9cb2-457ca2fe958b" x="60" y="50" width="100" height="26" fontName="Century Gothic" fontSize="15.0" pattern="yyyy-MM-dd" blankWhenNull="true" hTextAlign="Center">
+            <expression><![CDATA[$P{endDate}]]></expression>
+        </element>
+    </title>
+    <pageHeader height="187" splitType="Stretch">
+        <element kind="rectangle" uuid="c5ece603-3b9f-441c-ab23-247504e23dc0" x="0" y="20" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="4565ec8a-d1cd-4f20-9f15-d8a34180cf3b" x="10" y="30" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Total sales]]></text>
+        </element>
+        <element kind="rectangle" uuid="a7057d36-f817-4811-9ead-1ac03a226215" x="0" y="110" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="ed26d061-8a76-4f01-ad16-505734cd1eee" x="10" y="120" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Items sold]]></text>
+        </element>
+        <element kind="rectangle" uuid="782b6574-453b-4550-b21e-3d57fee5ac5b" x="193" y="20" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="0f5449ab-0768-44d4-bd03-5eb5ce03d88b" x="203" y="30" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Revenue]]></text>
+        </element>
+        <element kind="rectangle" uuid="b2cb1f8b-9b9e-4f8f-9393-0ba7e6d29adb" x="193" y="110" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="0e737f38-eb10-435a-8f60-e7057d33dfe7" x="203" y="120" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Low stock]]></text>
+        </element>
+        <element kind="rectangle" uuid="95f10202-dc26-421c-a806-34d8e45ab955" x="380" y="20" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="11807173-6650-45e7-ac21-ea8ef3c5e3ea" x="390" y="30" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Total profit]]></text>
+        </element>
+        <element kind="rectangle" uuid="1946200b-bf0f-4afa-8545-78ab3bef9d73" x="380" y="110" width="169" height="70" backcolor="#422717" radius="20">
+            <pen lineWidth="0.0"/>
+        </element>
+        <element kind="staticText" uuid="4bf6f7fd-1d34-413e-8092-0e6ddc0a7839" x="390" y="120" width="100" height="19" forecolor="#C9A86A" fontName="Century Gothic" fontSize="15.0" bold="true">
+            <text><![CDATA[Sections]]></text>
+        </element>
+        <element kind="textField" uuid="41efd52b-c027-4609-996c-dab90147eef8" x="10" y="49" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="#,##0" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Total sales}]]></expression>
+        </element>
+        <element kind="textField" uuid="bc411818-e4a7-4079-8ef9-41c6fd658aeb" x="203" y="50" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="₪#,##0.00" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Revenue}]]></expression>
+        </element>
+        <element kind="textField" uuid="9026aefd-d36a-4214-baa6-53d67be439b7" x="390" y="50" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="₪#,##0.00" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Profit}]]></expression>
+        </element>
+        <element kind="textField" uuid="f92948da-bd7d-4027-a7a8-3ea0851e165a" x="10" y="140" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="#,##0" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Items sold}]]></expression>
+        </element>
+        <element kind="textField" uuid="d3271280-9cf8-46a6-84a5-600d33769386" x="203" y="140" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="#,##0" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Low stock}]]></expression>
+        </element>
+        <element kind="textField" uuid="c6e4d0e7-c613-477a-95d0-17b0a70d9a39" x="390" y="140" width="100" height="30" forecolor="#F7EFE0" fontSize="15.0" pattern="#,##0" blankWhenNull="true" hTextAlign="Left" vTextAlign="Middle">
+            <expression><![CDATA[$F{Sections}]]></expression>
+        </element>
+    </pageHeader>
+    <columnHeader height="29" splitType="Stretch"/>
+    <detail>
+        <band height="82" splitType="Stretch">
+            <element kind="component" uuid="7a231963-40f2-4638-afd3-69a84d56b6a6" x="0" y="0" width="559" height="81">
+                <component kind="table">
+                    <datasetRun uuid="f39d86f6-2238-4539-900f-6eb04e14cc9b" subDataset="TableData">
+                        <connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+                        <parameter name="startDate">
+                            <expression><![CDATA[$P{startDate}]]></expression>
+                        </parameter>
+                        <parameter name="endDate">
+                            <expression><![CDATA[$P{endDate}]]></expression>
+                        </parameter>
+                    </datasetRun>
+                    <column kind="single" uuid="d01a80b1-ae95-4a1f-8fc9-2ad3c5d689ac" width="112">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="00e2a407-d84a-46a6-b184-d422904aa4e3" x="0" y="0" width="112" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Section name]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="3eef6821-dc66-4058-bda3-4266a0f8650d" x="0" y="0" width="112" height="30" pattern="#,##0" blankWhenNull="true">
+                                <expression><![CDATA[$F{Section name}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="578d5f2d-e831-4b89-85f3-d6cc85073087" width="68">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="c0b5be67-9cd1-4ae6-80cc-7e21515300e8" x="0" y="0" width="68" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Items count]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="0e02a8c5-fa4e-4534-a039-91efc189fd7e" x="0" y="0" width="68" height="30" pattern="#,##0" blankWhenNull="true">
+                                <expression><![CDATA[$F{Items count}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="14943666-f270-4e5b-9a49-f7c084718f6d" width="70">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="cd5ddcde-a775-4718-99f0-9dd348a9d100" x="0" y="0" width="70" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Total stock]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="b1ff3f25-18cb-48c8-9cfb-e6ee65f548f0" x="0" y="0" width="70" height="30" pattern="#,##0" blankWhenNull="true">
+                                <expression><![CDATA[$F{Total stock}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="c973a410-5031-4b19-90f2-34758cbd96a3" width="70">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="3775948e-919a-47d1-ad2a-2e1c69acd551" x="0" y="0" width="70" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Low stock count]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="17b7bd38-d6b9-4fe8-84de-3db90d006099" x="0" y="0" width="70" height="30" pattern="#,##0" blankWhenNull="true">
+                                <expression><![CDATA[$F{Low stock count}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="229133bc-8934-433b-96fe-a9801202a9d7" width="84">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="af35c7ea-0b2d-4926-b09f-64b232fbcb96" x="0" y="0" width="84" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Revenue]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="20510ca6-a1b1-400a-85a0-cfb6ff1928f7" x="0" y="0" width="84" height="30" pattern="₪#,##0.00" blankWhenNull="true">
+                                <expression><![CDATA[$F{Revenue}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="7a4e619e-6eee-4499-ac29-b4a54c161396" width="76">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="0b37fb08-6191-4d02-88bc-07b0f66bc90e" x="0" y="0" width="76" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Profit]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="fb391d04-f79a-4856-836f-fa056c667af7" x="0" y="0" width="76" height="30" pattern="₪#,##0.00" blankWhenNull="true">
+                                <expression><![CDATA[$F{Profit}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                    <column kind="single" uuid="2236e80f-af80-4ab0-b5dd-ea5a0a7d3742" width="78">
+                        <columnHeader height="50" style="Table_CH">
+                            <element kind="staticText" uuid="b1731957-6063-4b30-923b-e9771dc7ed2c" x="0" y="0" width="78" height="50" forecolor="#C9A86A" fontName="Century Gothic" hTextAlign="Center" vTextAlign="Middle">
+                                <text><![CDATA[Profit
+Percentage]]></text>
+                                <box padding="5"/>
+                            </element>
+                        </columnHeader>
+                        <detailCell height="30" style="Table_TD">
+                            <element kind="textField" uuid="9c646b75-5d99-4414-83d1-211d500a3d08" x="0" y="0" width="78" height="30" pattern="0.00'%'" blankWhenNull="true">
+                                <expression><![CDATA[$F{Profit percentage}]]></expression>
+                                <box padding="5"/>
+                            </element>
+                        </detailCell>
+                    </column>
+                </component>
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+            </element>
+        </band>
+    </detail>
+    <columnFooter height="45" splitType="Stretch"/>
+    <pageFooter height="54" splitType="Stretch"/>
+    <summary height="221" splitType="Stretch"/>
+</jasperReport>

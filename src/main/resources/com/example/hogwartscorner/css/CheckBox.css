@@ -1,0 +1,60 @@
+
+.check-box {
+    -fx-font-family: "Century Gothic";
+    -fx-text-fill: #422717;
+    -fx-cursor: hand;
+}
+
+.check-box > .label {
+    -fx-text-fill: #422717;
+    -fx-font-family: "Century Gothic";
+}
+
+
+.check-box > .box {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1.5px;
+    -fx-background-radius: 100em;
+    -fx-border-radius: 100em;
+    -fx-padding: 0.25em;
+}
+
+
+.check-box:hover > .box {
+    -fx-border-color: #593520;
+}
+
+
+.check-box:focused > .box {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5px;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+}
+
+
+.check-box > .box > .mark {
+    -fx-background-color: transparent;
+    -fx-shape: null;
+    -fx-padding: 0.35em;
+}
+
+
+.check-box:selected > .box {
+    -fx-background-color: #422717;
+    -fx-border-color: #422717;
+}
+
+
+.check-box:selected > .box > .mark {
+    -fx-background-color: #EEDC82;
+    -fx-shape: "M10,1.3l-5.7,6.3L1.7,4.9L0,6.6l4.3,4.3l7.4-8.2L10,1.3z";
+}
+
+
+.check-box:selected:hover > .box {
+    -fx-background-color: #593520;
+    -fx-border-color: #593520;
+}

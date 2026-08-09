@@ -1,0 +1,46 @@
+.text-field {
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+    -fx-font-family: "Century Gothic";
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-field:focused {
+    -fx-background-color: -fx-control-inner-background;
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+}
+
+.text-area {
+    -fx-border-color: #ccc;
+    -fx-border-width: 1;
+    -fx-font-family: "Century Gothic";
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-area .content {
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.text-area:focused {
+    -fx-border-color: #422717;
+    -fx-border-width: 1.5;
+}
+
+.text-area:focused .content {
+    -fx-background-color: -fx-control-inner-background;
+}
+
+.root {
+    -fx-font-family: "Century Gothic";
+}
+
+.label {
+    -fx-font-family: "Century Gothic";
+}
+
+.text {
+    -fx-font-family: "Century Gothic";
+}

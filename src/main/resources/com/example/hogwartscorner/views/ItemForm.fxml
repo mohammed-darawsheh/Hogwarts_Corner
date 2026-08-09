@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox minWidth="-Infinity" prefWidth="400.0" spacing="5.0" style="-fx-background-color: F7EFE0;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.hogwartscorner.controller.ItemFormController">
+    <children>
+        <Label fx:id="headerLabel" prefHeight="52.0" prefWidth="390.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 25;" text="New Item" textFill="#422717">
+            <VBox.margin>
+                <Insets />
+            </VBox.margin>
+        </Label>
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Item name" textFill="#422717" />
+                <TextField fx:id="itemName" stylesheets="@../css/TextField.css" GridPane.rowIndex="1">
+                    <GridPane.margin>
+                        <Insets right="10.0" />
+                    </GridPane.margin>
+                </TextField>
+            </children>
+        </GridPane>
+        <VBox>
+            <children>
+                <GridPane hgap="5.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Cost price" textFill="#422717" />
+                        <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Selling price" textFill="#422717" GridPane.columnIndex="1" />
+                        <TextField fx:id="costPrice" stylesheets="@../css/TextField.css" GridPane.rowIndex="1" />
+                        <TextField fx:id="sellingPrice" stylesheets="@../css/TextField.css" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    </children>
+                    <padding>
+                        <Insets right="10.0" />
+                    </padding>
+                </GridPane>
+                <Label fx:id="pricesWarning" alignment="TOP_CENTER" prefHeight="0.0" prefWidth="390.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Warning placeholder" textFill="RED" />
+            </children>
+        </VBox>
+        <VBox fx:id="sectionBox">
+            <children>
+                <GridPane prefHeight="70.0" prefWidth="390.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Section" textFill="#422717" />
+                        <ChoiceBox fx:id="itemSection" minHeight="-Infinity" prefHeight="38.0" prefWidth="242.0" stylesheets="@../css/ChoiceBox.css" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+                <Label fx:id="sectionWarning" alignment="TOP_LEFT" prefHeight="0.0" prefWidth="390.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Warning placeholder" textFill="RED">
+                    <VBox.margin>
+                        <Insets top="5.0" />
+                    </VBox.margin></Label>
+            </children>
+        </VBox>
+        <VBox>
+            <children>
+                <GridPane prefHeight="72.0" prefWidth="390.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    </rowConstraints>
+                    <children>
+                        <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Supplier" textFill="#422717" />
+                        <ChoiceBox fx:id="itemSupplier" minHeight="-Infinity" prefHeight="38.0" prefWidth="242.0" stylesheets="@../css/ChoiceBox.css" GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+                <Label fx:id="supplierWarning" alignment="TOP_LEFT" prefHeight="0.0" prefWidth="390.0" style="-fx-font-family: &quot;century gothic&quot;;" text="Warning placeholder" textFill="RED">
+                    <VBox.margin>
+                        <Insets top="5.0" />
+                    </VBox.margin></Label>
+            </children>
+        </VBox>
+        <GridPane layoutX="20.0" layoutY="78.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Low stock threshold" textFill="#422717" />
+                <TextField fx:id="lowStock" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="149.0" stylesheets="@../css/TextField.css" GridPane.rowIndex="1">
+                    <GridPane.margin>
+                        <Insets right="10.0" />
+                    </GridPane.margin>
+                </TextField>
+            </children>
+        </GridPane>
+        <GridPane fx:id="initialStockBox" layoutX="20.0" layoutY="340.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <children>
+                <Label prefHeight="63.0" prefWidth="734.0" style="-fx-font-family: &quot;century gothic&quot;; -fx-font-size: 15;" text="Initial stock quantity" textFill="#422717" />
+                <TextField fx:id="initialStock" maxWidth="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="149.0" stylesheets="@../css/TextField.css" GridPane.rowIndex="1">
+                    <GridPane.margin>
+                        <Insets right="10.0" />
+                    </GridPane.margin>
+                </TextField>
+            </children>
+        </GridPane>
+        <CheckBox fx:id="itemState" mnemonicParsing="false" prefHeight="18.0" prefWidth="459.0" style="-fx-font-size: 14;" stylesheets="@../css/CheckBox.css" text="Active">
+            <VBox.margin>
+                <Insets top="5.0" />
+            </VBox.margin>
+        </CheckBox>
+        <GridPane hgap="10.0" prefHeight="41.0" prefWidth="379.0" stylesheets="@../css/Button.css">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+            </rowConstraints>
+            <VBox.margin>
+                <Insets bottom="10.0" right="10.0" top="5.0" />
+            </VBox.margin>
+            <children>
+                <Button fx:id="saveBtn" mnemonicParsing="false" prefHeight="65.0" prefWidth="125.0" style="-fx-font-size: 15;" text="Save" GridPane.columnIndex="1" />
+                <Button fx:id="cancelBtn" layoutX="232.0" layoutY="10.0" mnemonicParsing="false" prefHeight="65.0" prefWidth="125.0" style="-fx-font-size: 15;" text="Cancel" />
+            </children>
+        </GridPane>
+    </children>
+    <padding>
+        <Insets left="10.0" />
+    </padding>
+</VBox>

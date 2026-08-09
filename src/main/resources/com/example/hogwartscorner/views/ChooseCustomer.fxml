@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="460.0"
+      prefWidth="620.0"
+      spacing="10.0"
+      style="-fx-background-color: #F7EFE0;"
+      stylesheets="@../css/TablePage.css"
+      xmlns="http://javafx.com/javafx/26"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hogwartscorner.controller.ChooseCustomerController">
+
+   <padding>
+      <Insets bottom="12.0"
+              left="12.0"
+              right="12.0"
+              top="10.0" />
+   </padding>
+
+   <children>
+
+      <Label text="Choose Customer"
+             textFill="#422717"
+             style="-fx-font-family: 'Century Gothic'; -fx-font-size: 25;" />
+
+      <VBox spacing="3.0">
+         <children>
+
+            <Label text="Search by name or phone number"
+                   textFill="#422717"
+                   style="-fx-font-family: 'Century Gothic'; -fx-font-size: 14; -fx-font-weight: bold;" />
+
+            <TextField fx:id="searchBar"
+                       prefHeight="34.0"
+                       promptText="Search customer" />
+
+         </children>
+      </VBox>
+
+      <TableView fx:id="customerTable"
+                 prefHeight="310.0"
+                 prefWidth="596.0"
+                 VBox.vgrow="ALWAYS">
+
+         <columns>
+
+            <TableColumn fx:id="nameCol"
+                         prefWidth="240.0"
+                         text="Name" />
+
+            <TableColumn fx:id="phoneCol"
+                         prefWidth="220.0"
+                         text="Phone number" />
+
+            <TableColumn fx:id="pointsCol"
+                         prefWidth="135.0"
+                         text="Points" />
+
+         </columns>
+      </TableView>
+
+      <HBox alignment="CENTER"
+            spacing="10.0">
+
+         <children>
+
+            <Button fx:id="registerBtn"
+                    mnemonicParsing="false"
+                    prefHeight="36.0"
+                    prefWidth="150.0"
+                    text="Register Customer" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="cancelBtn"
+                    mnemonicParsing="false"
+                    prefHeight="36.0"
+                    prefWidth="105.0"
+                    text="Cancel" />
+
+            <Button fx:id="chooseBtn"
+                    mnemonicParsing="false"
+                    prefHeight="36.0"
+                    prefWidth="105.0"
+                    text="Choose" />
+
+         </children>
+      </HBox>
+
+   </children>
+</VBox>

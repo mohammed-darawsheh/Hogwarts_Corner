@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="400.0"
+      spacing="7.0"
+      style="-fx-background-color: #F7EFE0;"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.hogwartscorner.controller.EditItemController">
+
+    <padding>
+        <Insets bottom="12.0" left="10.0" right="10.0" top="8.0" />
+    </padding>
+
+    <children>
+        <Label prefHeight="52.0"
+               prefWidth="380.0"
+               style="-fx-font-family: 'Century Gothic'; -fx-font-size: 25;"
+               text="Edit Item"
+               textFill="#422717" />
+
+        <GridPane>
+            <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" />
+            </rowConstraints>
+            <children>
+                <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                       text="Item name"
+                       textFill="#422717" />
+                <TextField fx:id="itemName"
+                           stylesheets="@../css/TextField.css"
+                           GridPane.rowIndex="1" />
+            </children>
+        </GridPane>
+
+        <VBox spacing="2.0">
+            <children>
+                <GridPane hgap="5.0">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" />
+                    </rowConstraints>
+                    <children>
+                        <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                               text="Cost price"
+                               textFill="#422717" />
+                        <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                               text="Selling price"
+                               textFill="#422717"
+                               GridPane.columnIndex="1" />
+                        <TextField fx:id="costPrice"
+                                   stylesheets="@../css/TextField.css"
+                                   GridPane.rowIndex="1" />
+                        <TextField fx:id="sellingPrice"
+                                   stylesheets="@../css/TextField.css"
+                                   GridPane.columnIndex="1"
+                                   GridPane.rowIndex="1" />
+                    </children>
+                </GridPane>
+
+                <Label fx:id="pricesWarning"
+                       maxWidth="Infinity"
+                       style="-fx-font-family: 'Century Gothic';"
+                       textFill="RED"
+                       wrapText="true" />
+            </children>
+        </VBox>
+
+        <VBox fx:id="sectionBox" spacing="2.0">
+            <children>
+                <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                       text="Section"
+                       textFill="#422717" />
+                <ChoiceBox fx:id="itemSection"
+                           prefHeight="38.0"
+                           prefWidth="380.0"
+                           stylesheets="@../css/ChoiceBox.css" />
+            </children>
+        </VBox>
+
+        <VBox spacing="2.0">
+            <children>
+                <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                       text="Supplier"
+                       textFill="#422717" />
+                <ChoiceBox fx:id="itemSupplier"
+                           prefHeight="38.0"
+                           prefWidth="380.0"
+                           stylesheets="@../css/ChoiceBox.css" />
+                <Label fx:id="supplierWarning"
+                       maxWidth="Infinity"
+                       style="-fx-font-family: 'Century Gothic';"
+                       textFill="RED"
+                       wrapText="true" />
+            </children>
+        </VBox>
+
+        <VBox spacing="2.0">
+            <children>
+                <Label style="-fx-font-family: 'Century Gothic'; -fx-font-size: 15;"
+                       text="Low stock threshold"
+                       textFill="#422717" />
+                <TextField fx:id="lowStock"
+                           maxWidth="149.0"
+                           prefHeight="26.0"
+                           stylesheets="@../css/TextField.css" />
+                <Label fx:id="lowStockWarning"
+                       maxWidth="Infinity"
+                       style="-fx-font-family: 'Century Gothic';"
+                       textFill="RED"
+                       wrapText="true" />
+            </children>
+        </VBox>
+
+        <Label fx:id="saveWarning"
+               maxWidth="Infinity"
+               style="-fx-font-family: 'Century Gothic';"
+               textFill="RED"
+               wrapText="true" />
+
+        <HBox alignment="CENTER"
+              spacing="10.0"
+              stylesheets="@../css/Button.css">
+            <children>
+                <Button fx:id="cancelBtn"
+                        mnemonicParsing="false"
+                        prefHeight="38.0"
+                        prefWidth="125.0"
+                        style="-fx-font-size: 15;"
+                        text="Cancel" />
+                <Button fx:id="saveBtn"
+                        mnemonicParsing="false"
+                        prefHeight="38.0"
+                        prefWidth="125.0"
+                        style="-fx-font-size: 15;"
+                        text="Save" />
+            </children>
+            <VBox.margin>
+                <Insets top="5.0" />
+            </VBox.margin>
+        </HBox>
+    </children>
+</VBox>

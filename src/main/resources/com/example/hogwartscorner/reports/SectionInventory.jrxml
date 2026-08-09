@@ -1,0 +1,269 @@
+<!-- Created with Jaspersoft Studio version 7.0.6.final using JasperReports Library version 7.0.6-5d2a603fdc6b3db8f842a83383e594f41891534d  -->
+<jasperReport name="SectionInventory" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="20000000-0000-0000-0000-000000000001">
+    <property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="GiftShopConn.jrdax"/>
+
+    <style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_CH" mode="Opaque" backcolor="#422717">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+    <style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+        <box>
+            <pen lineWidth="0.5" lineColor="#000000"/>
+            <topPen lineWidth="0.5" lineColor="#000000"/>
+            <leftPen lineWidth="0.5" lineColor="#000000"/>
+            <bottomPen lineWidth="0.5" lineColor="#000000"/>
+            <rightPen lineWidth="0.5" lineColor="#000000"/>
+        </box>
+    </style>
+
+    <dataset name="InventoryStatus" uuid="20000000-0000-0000-0000-000000000002">
+        <parameter name="managerId" class="java.lang.Integer"/>
+        <query language="SQL"><![CDATA[
+SELECT
+    i.name AS "Item",
+    i.sku AS "SKU",
+    i.stock_quantity AS "Stock",
+    i.low_stock_threshold AS "Threshold",
+    CASE
+        WHEN i.item_state::text = 'INACTIVE' THEN 'Inactive'
+        WHEN i.stock_quantity = 0 THEN 'Out of Stock'
+        WHEN i.stock_quantity <= i.low_stock_threshold THEN 'Low Stock'
+        ELSE 'In Stock'
+    END AS "Status",
+    COALESCE(sup.name, 'Not Assigned') AS "Supplier"
+FROM gift_shop."manager-section" ms
+JOIN gift_shop."section-item" sec_item
+    ON sec_item.section_id = ms.section_id
+JOIN gift_shop.item i ON i.item_id = sec_item.item_id
+LEFT JOIN gift_shop."item-supplier" item_sup
+    ON item_sup.item_id = i.item_id
+LEFT JOIN gift_shop.supplier sup
+    ON sup.supplier_id = item_sup.supplier_id
+WHERE ms.manager_id = $P{managerId}
+ORDER BY
+    CASE
+        WHEN i.item_state::text = 'INACTIVE' THEN 4
+        WHEN i.stock_quantity = 0 THEN 1
+        WHEN i.stock_quantity <= i.low_stock_threshold THEN 2
+        ELSE 3
+    END,
+    i.stock_quantity,
+    i.name;
+]]></query>
+        <field name="Item" class="java.lang.String"/>
+        <field name="SKU" class="java.lang.String"/>
+        <field name="Stock" class="java.lang.Integer"/>
+        <field name="Threshold" class="java.lang.Integer"/>
+        <field name="Status" class="java.lang.String"/>
+        <field name="Supplier" class="java.lang.String"/>
+    </dataset>
+
+    <dataset name="InventoryMovements" uuid="20000000-0000-0000-0000-000000000003">
+        <parameter name="managerId" class="java.lang.Integer"/>
+        <parameter name="startDate" class="java.sql.Date"/>
+        <parameter name="endDate" class="java.sql.Date"/>
+        <query language="SQL"><![CDATA[
+SELECT
+    t.transaction_date AS "Date",
+    i.name AS "Item",
+    t."type"::text AS "Type",
+    t.quantity_changed AS "Quantity",
+    sm.first_name || ' ' || sm.last_name AS "Staff",
+    COALESCE(t.note, '') AS "Note"
+FROM gift_shop.inventory_transaction t
+JOIN gift_shop.item i ON i.item_id = t.item_id
+JOIN gift_shop.staff_member sm ON sm.staff_id = t.staff_id
+JOIN gift_shop."section-item" sec_item
+    ON sec_item.item_id = i.item_id
+JOIN gift_shop."manager-section" ms
+    ON ms.section_id = sec_item.section_id
+WHERE ms.manager_id = $P{managerId}
+  AND t.transaction_date >= $P{startDate}
+  AND t.transaction_date <= $P{endDate}
+ORDER BY t.transaction_date DESC, t.transaction_time DESC, t.transaction_id DESC;
+]]></query>
+        <field name="Date" class="java.sql.Date"/>
+        <field name="Item" class="java.lang.String"/>
+        <field name="Type" class="java.lang.String"/>
+        <field name="Quantity" class="java.lang.Integer"/>
+        <field name="Staff" class="java.lang.String"/>
+        <field name="Note" class="java.lang.String"/>
+    </dataset>
+
+    <parameter name="managerId" class="java.lang.Integer"/>
+    <parameter name="startDate" class="java.sql.Date"/>
+    <parameter name="endDate" class="java.sql.Date"/>
+
+    <query language="SQL"><![CDATA[
+WITH section_info AS (
+    SELECT sec.section_id, sec.name, sec.code
+    FROM gift_shop."manager-section" ms
+    JOIN gift_shop."section" sec ON sec.section_id = ms.section_id
+    WHERE ms.manager_id = $P{managerId}
+)
+SELECT
+    sec.name AS "Section name",
+    sec.code AS "Section code",
+    COUNT(i.item_id) AS "Total items",
+    COUNT(i.item_id) FILTER (
+        WHERE i.item_state::text = 'ACTIVE'
+    ) AS "Active items",
+    COUNT(i.item_id) FILTER (
+        WHERE i.item_state::text = 'ACTIVE'
+          AND i.stock_quantity > 0
+          AND i.stock_quantity <= i.low_stock_threshold
+    ) AS "Low stock items",
+    COUNT(i.item_id) FILTER (
+        WHERE i.item_state::text = 'ACTIVE'
+          AND i.stock_quantity = 0
+    ) AS "Out of stock items"
+FROM section_info sec
+LEFT JOIN gift_shop."section-item" sec_item
+    ON sec_item.section_id = sec.section_id
+LEFT JOIN gift_shop.item i ON i.item_id = sec_item.item_id
+GROUP BY sec.section_id, sec.name, sec.code;
+]]></query>
+
+    <field name="Section name" class="java.lang.String"/>
+    <field name="Section code" class="java.lang.String"/>
+    <field name="Total items" class="java.lang.Long"/>
+    <field name="Active items" class="java.lang.Long"/>
+    <field name="Low stock items" class="java.lang.Long"/>
+    <field name="Out of stock items" class="java.lang.Long"/>
+
+    <background splitType="Stretch"/>
+
+    <title height="290" splitType="Stretch">
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000004" x="-20" y="0" width="595" height="9" backcolor="#422717"><pen lineStyle="Solid"/></element>
+        <element kind="image" uuid="20000000-0000-0000-0000-000000000005" x="0" y="18" width="72" height="72"><expression><![CDATA[getClass().getResourceAsStream("/com/example/hogwartscorner/images/logo.png")]]></expression></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000006" x="96" y="22" width="459" height="27" forecolor="#422717" fontName="Century Gothic" fontSize="18.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[HOGWARTS CORNER]]></text></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000007" x="96" y="50" width="459" height="27" forecolor="#422717" fontName="Century Gothic" fontSize="16.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[SECTION INVENTORY REPORT]]></text></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000008" x="330" y="78" width="65" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" bold="true" hTextAlign="Right" vTextAlign="Middle"><text><![CDATA[Section:]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000009" x="400" y="78" width="155" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" hTextAlign="Right" vTextAlign="Middle"><expression><![CDATA[$F{Section name} + " (" + $F{Section code}.trim() + ")"]]></expression></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000010" x="330" y="95" width="65" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" bold="true" hTextAlign="Right" vTextAlign="Middle"><text><![CDATA[Movements:]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000011" x="400" y="95" width="155" height="16" forecolor="#422717" fontName="Century Gothic" fontSize="8.5" hTextAlign="Right" vTextAlign="Middle"><expression><![CDATA[new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{startDate}) + " - " + new java.text.SimpleDateFormat("dd/MM/yyyy").format($P{endDate})]]></expression></element>
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000012" x="-20" y="116" width="595" height="9" backcolor="#422717"><pen lineStyle="Solid"/></element>
+
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000013" x="0" y="140" width="265" height="62" backcolor="#422717" radius="20"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000014" x="12" y="150" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true"><text><![CDATA[Total items]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000015" x="12" y="169" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle"><expression><![CDATA[$F{Total items}]]></expression></element>
+
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000016" x="290" y="140" width="265" height="62" backcolor="#422717" radius="20"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000017" x="302" y="150" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true"><text><![CDATA[Active items]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000018" x="302" y="169" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle"><expression><![CDATA[$F{Active items}]]></expression></element>
+
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000019" x="0" y="219" width="265" height="62" backcolor="#422717" radius="20"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000020" x="12" y="229" width="150" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true"><text><![CDATA[Low stock items]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000021" x="12" y="248" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle"><expression><![CDATA[$F{Low stock items}]]></expression></element>
+
+        <element kind="rectangle" uuid="20000000-0000-0000-0000-000000000022" x="290" y="219" width="265" height="62" backcolor="#422717" radius="20"><pen lineWidth="0.0"/></element>
+        <element kind="staticText" uuid="20000000-0000-0000-0000-000000000023" x="302" y="229" width="180" height="18" forecolor="#C9A86A" fontName="Century Gothic" fontSize="14.0" bold="true"><text><![CDATA[Out of stock items]]></text></element>
+        <element kind="textField" uuid="20000000-0000-0000-0000-000000000024" x="302" y="248" width="190" height="26" forecolor="#F7EFE0" fontName="Century Gothic" fontSize="16.0" pattern="#,##0" blankWhenNull="true" vTextAlign="Middle"><expression><![CDATA[$F{Out of stock items}]]></expression></element>
+    </title>
+
+    <detail>
+        <band height="112" splitType="Stretch">
+            <element kind="staticText" uuid="20000000-0000-0000-0000-000000000025" x="0" y="8" width="555" height="24" forecolor="#422717" fontName="Century Gothic" fontSize="15.0" bold="true"><text><![CDATA[INVENTORY STATUS]]></text></element>
+            <element kind="component" uuid="20000000-0000-0000-0000-000000000026" x="0" y="35" width="555" height="76">
+                <component kind="table">
+                    <datasetRun uuid="20000000-0000-0000-0000-000000000027" subDataset="InventoryStatus">
+                        <connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+                        <parameter name="managerId"><expression><![CDATA[$P{managerId}]]></expression></parameter>
+                    </datasetRun>
+
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000028" width="135">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000029" x="0" y="0" width="135" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Item]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000030" x="0" y="0" width="135" height="28" fontName="Century Gothic" fontSize="8.5" textAdjust="ScaleFont" vTextAlign="Middle"><expression><![CDATA[$F{Item}]]></expression><box padding="4"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000031" width="75">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000032" x="0" y="0" width="75" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[SKU]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000033" x="0" y="0" width="75" height="28" fontName="Century Gothic" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{SKU}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000034" width="55">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000035" x="0" y="0" width="55" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Stock]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000036" x="0" y="0" width="55" height="28" fontName="Century Gothic" fontSize="8.5" pattern="#,##0" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Stock}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000037" width="70">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000038" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Threshold]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000039" x="0" y="0" width="70" height="28" fontName="Century Gothic" fontSize="8.5" pattern="#,##0" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Threshold}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000040" width="100">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000041" x="0" y="0" width="100" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Status]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000042" x="0" y="0" width="100" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Status}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000043" width="120">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000044" x="0" y="0" width="120" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Supplier]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000045" x="0" y="0" width="120" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" vTextAlign="Middle"><expression><![CDATA[$F{Supplier}]]></expression><box padding="4"/></element></detailCell>
+                    </column>
+                </component>
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+            </element>
+        </band>
+
+        <band height="112" splitType="Stretch">
+            <element kind="staticText" uuid="20000000-0000-0000-0000-000000000046" x="0" y="8" width="555" height="24" forecolor="#422717" fontName="Century Gothic" fontSize="15.0" bold="true"><text><![CDATA[INVENTORY MOVEMENTS - SELECTED PERIOD]]></text></element>
+            <element kind="component" uuid="20000000-0000-0000-0000-000000000047" x="0" y="35" width="555" height="76">
+                <component kind="table">
+                    <datasetRun uuid="20000000-0000-0000-0000-000000000048" subDataset="InventoryMovements">
+                        <connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+                        <parameter name="managerId"><expression><![CDATA[$P{managerId}]]></expression></parameter>
+                        <parameter name="startDate"><expression><![CDATA[$P{startDate}]]></expression></parameter>
+                        <parameter name="endDate"><expression><![CDATA[$P{endDate}]]></expression></parameter>
+                    </datasetRun>
+
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000049" width="65">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000050" x="0" y="0" width="65" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Date]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000051" x="0" y="0" width="65" height="28" fontName="Century Gothic" fontSize="8.0" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Date}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000052" width="120">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000053" x="0" y="0" width="120" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Item]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000054" x="0" y="0" width="120" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" vTextAlign="Middle"><expression><![CDATA[$F{Item}]]></expression><box padding="4"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000055" width="70">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000056" x="0" y="0" width="70" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Type]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000057" x="0" y="0" width="70" height="28" fontName="Century Gothic" fontSize="8.0" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Type}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000058" width="55">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000059" x="0" y="0" width="55" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Quantity]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000060" x="0" y="0" width="55" height="28" fontName="Century Gothic" fontSize="8.5" pattern="#,##0" hTextAlign="Center" vTextAlign="Middle"><expression><![CDATA[$F{Quantity}]]></expression><box padding="3"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000061" width="110">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000062" x="0" y="0" width="110" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Staff]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000063" x="0" y="0" width="110" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" vTextAlign="Middle"><expression><![CDATA[$F{Staff}]]></expression><box padding="4"/></element></detailCell>
+                    </column>
+                    <column kind="single" uuid="20000000-0000-0000-0000-000000000064" width="135">
+                        <columnHeader height="42" style="Table_CH"><element kind="staticText" uuid="20000000-0000-0000-0000-000000000065" x="0" y="0" width="135" height="42" forecolor="#C9A86A" fontName="Century Gothic" fontSize="9.0" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Note]]></text><box padding="3"/></element></columnHeader>
+                        <detailCell height="28" style="Table_TD"><element kind="textField" uuid="20000000-0000-0000-0000-000000000066" x="0" y="0" width="135" height="28" fontName="Century Gothic" fontSize="8.0" textAdjust="ScaleFont" vTextAlign="Middle"><expression><![CDATA[$F{Note}]]></expression><box padding="4"/></element></detailCell>
+                    </column>
+                </component>
+                <property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+                <property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+                <property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+                <property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+            </element>
+        </band>
+    </detail>
+
+    <pageFooter height="0" splitType="Stretch"/>
+    <summary height="50" splitType="Stretch">
+        <element kind="image" uuid="20000000-0000-0000-0000-000000000067" x="507" y="5" width="43" height="35"><expression><![CDATA[getClass().getResourceAsStream("/com/example/hogwartscorner/images/icon1.png")]]></expression></element>
+    </summary>
+</jasperReport>
